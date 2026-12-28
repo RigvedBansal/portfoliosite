@@ -18,20 +18,43 @@ try {
       if (r.status() >= 400) errors.push(r.url())
     })
     await page.goto(base, { waitUntil: 'networkidle' })
-    await page.evaluate(() => document.fonts.ready)
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      // Offscreen lazy assets should also appear in the full-page deliverable.
+      await Promise.all(
+        Array.from(document.images, (image) => {
+          image.loading = 'eager'
+          return image.decode()
+        }),
+      )
+    })
     await page.waitForTimeout(1100)
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
     await page.screenshot({ path: 'screenshots/home-' + width + '.png', fullPage: true })
     const button = page.locator('.solar-button')
+    assert.match(await page.locator('main').innerText(), /8.19 CGPA/)
+    assert.equal(
+      await page.locator('a.live-link').getAttribute('href'),
+      'https://flicksy-wheat.vercel.app',
+    )
     await button.focus()
     if (width === 390) await button.tap()
     else await page.keyboard.press('Enter')
     await page.locator('.solar-button[data-active][aria-pressed=true]').waitFor({ timeout: 7000 })
     await page.waitForTimeout(1250)
     await page.screenshot({ path: '/tmp/rb-open-' + width + '.png' })
+    assert.match(await page.locator('.transmission').innerText(), /#REF!/)
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press('Space')
     assert.equal(await button.getAttribute('aria-pressed'), 'false')
+    for (const [filter, count] of [
+      ['Products', 2],
+      ['Consulting', 3],
+      ['All work', 5],
+    ]) {
+      await page.getByRole('button', { name: filter, exact: true }).click()
+      assert.equal(await page.locator('.project').count(), count)
+    }
     await page.getByRole('button', { name: 'Copy email' }).click()
     await page.getByText('Copied', { exact: true }).waitFor({ timeout: 2500 })
     assert.equal(

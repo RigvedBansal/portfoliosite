@@ -46,12 +46,12 @@ The production domain is [rigvedkbansal.com](https://rigvedkbansal.com). Product
 ## Edit content
 
 - `data/profile.ts` contains the bio, contact details, roles, education, principles and facts.
-- `data/projects.ts` supplies the five routes. Each result describes the deliverable. Unknown quantitative outcomes are null with TODO comments. CampusKit external URLs are intentionally unset. Flicksy is listed by name.
-- `components/Objects.tsx` contains the interactive illustrations. The NIFTY surface is abstract and contains no backtest data.
+- `data/projects.ts` supplies the five routes. Each project distinguishes work delivered from work planned. Unknown quantitative outcomes are null with TODO comments. CampusKit external URLs are intentionally unset. Flicksy links directly to the live app.
+- `components/Objects.tsx` contains the interactive illustrations. Filter the work list by Consulting or Products, or open each case study directly.
 - Run `npm run social` after changing titles or artwork to regenerate all six social cards. Newsreader and Geist are self-hosted with their licenses in `app/fonts`.
 
 ## Artwork and interaction
 
-Select the solar relic to separate its halves. Drag horizontally or press the left and right arrows to turn it. Home resets its rotation. The scene renders only when responding to input and settling. Reduced motion and browsers without WebGL use static closed and opened views.
+Select the solar relic to separate its halves and reveal one of the hidden desert jokes. Drag horizontally or press the left and right arrows to turn it. Home resets its rotation. The scene renders only when responding to input and settling. Reduced motion and browsers without WebGL use static closed and opened views.
 
 The editable scene is [art/solar-relic.blend](art/solar-relic.blend). [art/relic.py](art/relic.py) rebuilds the six Blender collections and exports their triangle streams to `public/relic.bin`. To reproduce the mesh use Python 3.13 with `bpy==5.2.6` in a virtual environment, then run `python art/relic.py`. This regenerates both the Blender file and the mesh. Run `npm run renders` followed by `npm run social` to refresh the WebGL posters and share images. The [panorama and generation prompt](art/README.md) are included. Normal builds use the checked-in assets and do not require Blender.
