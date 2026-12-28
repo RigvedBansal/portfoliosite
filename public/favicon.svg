@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#344238"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia,serif" font-size="37" fill="#f7f5f0">R</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="12" fill="#0d0d0d"/>
+<path fill="#f4f1e9" d="M10 11H29Q45 11 45 22Q45 30 34 33L44 48L48 51H37L26 34H23V49L29 51H10L15 49V13ZM23 13V32H27Q36 32 36 22Q36 13 27 13Z"/>
+<circle cx="54" cy="47" r="5" fill="#ff6537"/></svg>
