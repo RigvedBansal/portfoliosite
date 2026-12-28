@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-
 const copper = '#ff6938'
 const bone = '#efe9d9'
 const range = (count: number) => Array.from({ length: count }, (_, i) => i)
@@ -75,57 +73,30 @@ function Modules() {
   )
 }
 
-function Volatility() {
-  // An abstract wave surface. No market values or performance data are encoded here.
+function Clapperboard() {
   return (
-    <>
-      <g stroke="#56524d" strokeWidth=".75" fill="none">
-        {range(9).map((i) => (
-          <path key={i} d={'M52 ' + (54 + 24 * i) + 'H388 M' + (60 + 40 * i) + ' 35v232'} />
+    <g transform="translate(64 104) rotate(-5 155 80)">
+      <rect width="312" height="165" rx="9" fill="#181410" stroke={bone} strokeWidth="1.5" />
+      <g className="clapper-arm">
+        <rect y="-33" width="312" height="33" rx="3" fill={copper} />
+        {range(6).map((n) => (
+          <path
+            key={n}
+            d={'M' + (34 + n * 46) + ' -33h22l-19 33H' + (15 + n * 46) + 'Z'}
+            fill="#22180e"
+          />
         ))}
+        <path d="M1 -32h25L50 0H1Z" fill={copper} />
+        <circle cx="13" cy="-12" r="6" fill="#1a1512" stroke={bone} />
       </g>
-      <g strokeWidth="1.3" fill="#151514">
-        {range(38).map((i) => {
-          const left = 42 + i * 1.1,
-            y = 181 + i * 2.08,
-            high = 54 + Math.sin(i / 11) * 42,
-            crest = 240 - Math.cos(i / 11) * 53
-          const d =
-            'M' +
-            left.toFixed(1) +
-            ' ' +
-            y.toFixed(1) +
-            'q36 -6 51 -31t36 -12Q' +
-            (crest - 28).toFixed(0) +
-            ' ' +
-            (y + 21).toFixed(0) +
-            ' ' +
-            crest.toFixed(0) +
-            ' ' +
-            high.toFixed(0) +
-            ' S295 ' +
-            (y + 16).toFixed(0) +
-            ' ' +
-            (357 + i) +
-            ' ' +
-            (y - 50).toFixed(0)
-          return (
-            <path
-              key={i}
-              className="wave"
-              style={{ '--line-n': i } as CSSProperties}
-              stroke={i < 13 ? '#afa998' : i < 26 ? bone : copper}
-              d={d}
-            />
-          )
-        })}
-      </g>
-      <g className="probe" stroke={copper} fill="#151514">
-        <path d="M187 33v235" strokeDasharray="3 4" />
-        <circle cx="187" cy="54" r="6" strokeWidth="2" />
-        <circle cx="187" cy="54" r="2" fill={copper} />
-      </g>
-    </>
+      <path d="M0 34H312M22 57H104M208 57H290M22 139H104M208 139H290" stroke={bone} />
+      {range(6).map((n) => (
+        <path key={n} d={'M' + (16 + n * 46) + ' 1h22l19 32H' + (35 + n * 46) + 'Z'} fill={bone} />
+      ))}
+      <circle cx="156" cy="97" r="40" stroke={copper} fill="none" strokeWidth="1.5" />
+      <path fill={copper} d="M144 75l34 22-34 22Z" />
+      <path d="M56 58v80M236 58v80M270 58v80" stroke={bone} opacity=".38" />
+    </g>
   )
 }
 
@@ -235,7 +206,7 @@ function Plan() {
 
 const illustrations = {
   campuskit: [Modules, 'Three stacked circuit boards carrying a command prompt.'],
-  'nifty-50': [Volatility, 'An abstract wireframe wave, illustrating changing volatility.'],
+  flicksy: [Clapperboard, 'A film clapperboard with an orange play button.'],
   hoardspace: [Billboard, 'An outdoor billboard with an orange geometric poster.'],
   nosh: [Parcel, 'Illustration of an openable NOSH shipping box.'],
   proplant: [Plan, 'A fanned-out proposal with an orange leaf on the cover.'],

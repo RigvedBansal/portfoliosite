@@ -38,7 +38,9 @@ try {
       await page.evaluate(() => navigator.clipboard.readText()),
       'rigvedkbansal@gmail.com',
     )
-    const links = await page.locator('a.project').evaluateAll((nodes) => nodes.map((a) => a.href))
+    const links = await page
+      .locator('.project .case-link')
+      .evaluateAll((nodes) => nodes.map((a) => a.href))
     assert.equal(links.length, 5)
     const og = new Set()
     for (const link of links) {

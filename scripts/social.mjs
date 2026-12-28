@@ -20,7 +20,7 @@ const desert = await loadImage('art/desert.png')
 const relic = await loadImage('public/relic.webp')
 mkdirSync('public/og', { recursive: true })
 for (const project of [
-  { slug: 'home', title: profile.name, category: 'Finance, strategy & technology' },
+  { slug: 'home', title: profile.name, category: profile.tagline },
   ...projects,
 ]) {
   const c = createCanvas(1200, 630),

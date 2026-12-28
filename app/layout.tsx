@@ -26,8 +26,8 @@ export const viewport: Viewport = { themeColor: '#0c0b09' }
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
   title: {
-    default: 'Rigved Bansal — Finance, Strategy & Technology',
-    template: '%s — Rigved Bansal',
+    default: profile.fullName + ' — ' + profile.tagline,
+    template: '%s — ' + profile.fullName,
   },
   description: profile.intro,
   icons: { icon: '/favicon.svg' },

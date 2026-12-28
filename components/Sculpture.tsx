@@ -1,5 +1,6 @@
 'use client'
 
+import { transmissions } from '@/data/profile'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import type { createScene } from '@/lib/scene'
@@ -9,6 +10,7 @@ export function Sculpture() {
   const holder = useRef<HTMLButtonElement>(null)
   const surface = useRef<HTMLCanvasElement>(null)
   const [opened, setOpened] = useState(false)
+  const [joke, setJoke] = useState(-1)
   useEffect(() => {
     const button = holder.current!
     const canvas = surface.current!
@@ -141,6 +143,7 @@ export function Sculpture() {
         if (e.detail && moved) return
         target = 1 - target
         setOpened(Boolean(target))
+        if (target) setJoke((i) => (i + 1) % transmissions.length)
         pulseStart = performance.now()
         request()
       },
@@ -215,6 +218,9 @@ export function Sculpture() {
         alt="Two floating stone pyramids enclosed by bronze orbital rings"
       />
       <canvas ref={surface} aria-hidden="true" />
+      <span className="transmission" role="status">
+        {opened && transmissions[joke]}
+      </span>
       <span className="relic-label small">{opened ? 'Close' : 'Open'} relic</span>
       <span id="instructions" className="sr-only">
         Select to open or close the two halves. With motion enabled drag or use left and right
