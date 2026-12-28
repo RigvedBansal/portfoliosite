@@ -86,7 +86,9 @@ export function Sculpture() {
     }
     function updateScroll() {
       if (reduced.matches) return
-      const next = Math.min(1, window.scrollY / Math.max(1, innerHeight))
+      const bounds = button.getBoundingClientRect()
+      if (bounds.top > innerHeight || bounds.bottom < 0) return
+      const next = Math.min(1, Math.max(0, (innerHeight - bounds.bottom) / innerHeight))
       if (next !== scroll) {
         scroll = next
         if (next < 0.92) request()
@@ -105,7 +107,7 @@ export function Sculpture() {
           turn += (dx * 5) / button.offsetWidth
         } else if (e.pointerType === 'mouse') {
           const b = hero.getBoundingClientRect()
-          px = (e.clientX / b.width) * 2 - 1
+          px = ((e.clientX - b.left) / b.width) * 2 - 1
           py = ((e.clientY - b.top) / b.height) * 2 - 1
         } else return
         request()
@@ -143,6 +145,7 @@ export function Sculpture() {
         if (e.detail && moved) return
         target = 1 - target
         setOpened(Boolean(target))
+        if (target) window.dispatchEvent(new CustomEvent('discover', { detail: 1 }))
         if (target) setJoke((i) => (i + 1) % transmissions.length)
         pulseStart = performance.now()
         request()
@@ -202,14 +205,14 @@ export function Sculpture() {
       ref={holder}
       type="button"
       className="solar-button"
-      aria-label="Open solar relic"
+      aria-label={opened ? 'Close solar relic' : 'Open solar relic'}
       aria-pressed={opened}
       aria-describedby="instructions"
     >
       <span className="sun" aria-hidden="true" />
       <Image
-        loading="eager"
-        fetchPriority="high"
+        loading="lazy"
+        fetchPriority="low"
         unoptimized
         src={opened ? '/open.webp' : '/relic.webp'}
         draggable={false}

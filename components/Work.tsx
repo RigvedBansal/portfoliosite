@@ -1,6 +1,6 @@
 'use client'
 import { useState, type ReactNode } from 'react'
-import { StackCard } from './Motion'
+import { Entry } from './Motion'
 
 const filters = ['All work', 'Consulting', 'Products'] as const
 type Filter = (typeof filters)[number]
@@ -32,9 +32,9 @@ export function Work({
       </span>
       <div className="cards" id="work-list">
         {displayed.map((item, i) => (
-          <StackCard key={item.slug} index={i} count={displayed.length}>
+          <Entry key={item.slug} delay={Math.min(i, 2) * 55}>
             {item.card}
-          </StackCard>
+          </Entry>
         ))}
       </div>
     </>

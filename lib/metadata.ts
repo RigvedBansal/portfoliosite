@@ -4,8 +4,8 @@ import type { Project } from '@/data/projects'
 
 export function pageMeta(project?: Project): Metadata {
   const title = project
-    ? project.title + ' — ' + profile.name
-    : profile.fullName + ' — ' + profile.tagline
+    ? project.title + ' | ' + profile.name
+    : profile.fullName + ' | ' + profile.tagline
   const description = project?.description ?? profile.intro
   const url = project ? '/work/' + project.slug : '/'
   const images = [

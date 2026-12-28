@@ -78,20 +78,6 @@ export function Entry({
   )
 }
 
-export function Strip({ reverse = false, children }: { reverse?: boolean; children: ReactNode }) {
-  const target = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target, offset: ['start end', 'end start'] })
-  const reduced = useReducedMotion()
-  const x = useTransform(scrollYProgress, [0, 1], reverse ? ['0%', '-28%'] : ['-28%', '0%'])
-  return (
-    <div ref={target}>
-      <m.div className="strip" style={reduced ? undefined : { x }}>
-        {children}
-      </m.div>
-    </div>
-  )
-}
-
 export function Reading({ text }: { text: string }) {
   const target = useRef<HTMLParagraphElement>(null)
   const { scrollYProgress } = useScroll({ target, offset: ['start .92', 'end .52'] })
@@ -110,27 +96,5 @@ export function Reading({ text }: { text: string }) {
         </span>
       ))}
     </m.p>
-  )
-}
-
-export function StackCard({
-  children,
-  index,
-  count,
-}: {
-  children: ReactNode
-  index: number
-  count: number
-}) {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1 - (count - index - 1) * 0.022])
-  const reduced = useReducedMotion()
-  return (
-    <div ref={ref} className="stack" style={{ '--n': index } as CSSProperties}>
-      <m.div className="stack-inner" style={reduced ? undefined : { scale }}>
-        {children}
-      </m.div>
-    </div>
   )
 }

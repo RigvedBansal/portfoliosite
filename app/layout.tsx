@@ -5,16 +5,16 @@ import { profile } from '@/data/profile'
 import { Email } from '@/components/Email'
 import { Motion } from '@/components/Motion'
 import { Arrow } from '@/components/Arrow'
+import { Secrets, Terminal } from '@/components/Secrets'
+import { Brand } from '@/components/Brand'
 import './globals.css'
+import './collection.css'
 
-const serif = localFont({
-  src: [
-    { path: './fonts/newsreader.woff2', weight: '400' },
-    { path: './fonts/newsreader-italic.woff2', weight: '400', style: 'italic' },
-  ],
-  variable: '--font-news',
+const mono = localFont({
+  src: './fonts/geist-mono.woff2',
+  variable: '--font-mono',
   display: 'block',
-  adjustFontFallback: 'Times New Roman',
+  weight: '100 900',
 })
 const sans = localFont({
   src: './fonts/geist.woff2',
@@ -26,25 +26,27 @@ export const viewport: Viewport = { themeColor: '#0c0b09' }
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
   title: {
-    default: profile.fullName + ' — ' + profile.tagline,
-    template: '%s — ' + profile.fullName,
+    default: profile.fullName + ' | ' + profile.tagline,
+    template: '%s | ' + profile.fullName,
   },
   description: profile.intro,
   icons: { icon: '/favicon.svg' },
 }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={serif.variable + ' ' + sans.variable}>
+    <html lang="en" className={mono.variable + ' ' + sans.variable}>
       <body id="top" className="font-sans antialiased">
         <Motion>
           <a className="skip" href="#main">
             Skip to content
           </a>
           <header>
-            <nav aria-label="Main" className="flex justify-between">
+            <Brand />
+            <nav aria-label="Main" className="flex items-center">
               <Link href="/#about">About</Link>
               <Link href="/#experience">Experience</Link>
               <Link href="/#work">Projects</Link>
+              <Secrets />
               <a href="#contact">
                 Contact <Arrow />
               </a>
@@ -53,11 +55,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
           <footer id="contact">
             <div className="wrap">
-              <div className="small location">{profile.city}</div>
-              <h2>
-                Get in <em>touch</em>
-              </h2>
-              <Email />
+              <div className="contact-grid">
+                <div>
+                  <div className="small location">{profile.city}</div>
+                  <h2>
+                    Get in <em>touch</em>
+                  </h2>
+                  <Email />
+                </div>
+                <Terminal />
+              </div>
               <div className="foot-links flex gap-7 items-center border-t border-white/30 mt-16 py-8">
                 {profile.socials.map(([label, url]) => (
                   <a key={label} href={url}>

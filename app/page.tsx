@@ -1,22 +1,22 @@
 import { pageMeta } from '@/lib/metadata'
 import Link from 'next/link'
 import Image from 'next/image'
+import { Assignment } from '@/components/Assignment'
+import { Collection } from '@/components/Collection'
 import { Sculpture } from '@/components/Sculpture'
 import { ProjectObject } from '@/components/Objects'
 import { Arrow } from '@/components/Arrow'
-import { Entry, Magnet, Reading, Strip } from '@/components/Motion'
+import { Entry, Magnet, Reading } from '@/components/Motion'
 import { Work } from '@/components/Work'
 import { facts, principles, profile, roles, education, skills } from '@/data/profile'
 import { projects, type Project } from '@/data/projects'
 
 export const metadata = pageMeta()
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project">
-      <div className="small">
-        <b>0{index + 1}</b> &nbsp; / &nbsp; {project.status}
-      </div>
+      <div className="small">{project.status}</div>
       <h3>{project.title}</h3>
       <div className="project-role">{project.role}</div>
       <p>{project.description}</p>
@@ -48,26 +48,41 @@ export default function Home() {
   return (
     <main id="main">
       <section className="hero">
-        <Image
-          className="desert"
-          priority
-          unoptimized
-          src="/desert.webp"
-          fill
-          alt="Wind lifts sand from the crests of orange dunes beneath a dark sky."
-        />
-        <h1>{profile.name}</h1>
-        <Sculpture />
-        <div className="hero-bottom">
-          <p>{profile.intro}</p>
-          <a className="cue small" href="#facts">
-            <Arrow angle={135} />
-            Scroll
-          </a>
-          <Magnet href="#work" className="pill">
-            Explore work <Arrow angle={90} />
-          </Magnet>
+        <picture>
+          <source media="(max-width: 759px)" srcSet="/desert-small.webp" />
+          <Image
+            className="desert"
+            loading="eager"
+            fetchPriority="high"
+            unoptimized
+            src="/desert.webp"
+            fill
+            alt="Wind lifts sand from the crests of orange dunes beneath a dark sky."
+          />
+        </picture>
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <div className="location small">{profile.city} · BITS Pilani ’30</div>
+            <h1>
+              Rigved <br />
+              Bansal<span>.</span>
+            </h1>
+            <p>{profile.intro}</p>
+            <div className="calls">
+              <Magnet href="#work" className="pill">
+                Explore work <Arrow angle={90} />
+              </Magnet>
+              <a href="#contact" className="quiet">
+                Get in touch <Arrow />
+              </a>
+            </div>
+          </div>
+          <Collection />
         </div>
+        <a className="scroll-link small" href="#facts">
+          <Arrow angle={135} />
+          Scroll for the full portfolio
+        </a>
       </section>
       <dl className="facts wrap" id="facts">
         {facts.map(([value, label], i) => (
@@ -83,6 +98,9 @@ export default function Home() {
           About <em>me</em>
         </h2>
         <Reading text={profile.bio} />
+        <div className="relic-window">
+          <Sculpture />
+        </div>
         <div className="education">
           {education.map((study) => (
             <div key={study.school} className="education-row">
@@ -101,29 +119,9 @@ export default function Home() {
       <section id="experience" className="panel light">
         <div className="wrap">
           <h2>Experience</h2>
-          <ol>
+          <ol className="assignments">
             {roles.map((role, i) => (
-              <li key={role.company}>
-                <Entry delay={Math.min(i, 2) * 60} className="role">
-                  <div className="small">
-                    {role.start ? <time dateTime={role.start}>{role.period}</time> : role.period}
-                  </div>
-                  <div>
-                    <h3>{role.company}</h3>
-                    <div className="job-title">{role.title}</div>
-                    {role.body && <p>{role.body}</p>}
-                    {role.work && (
-                      <div className="role-links">
-                        {role.work.map(({ name, slug }) => (
-                          <Link href={'/work/' + slug} key={slug}>
-                            {name} <Arrow />
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </Entry>
-              </li>
+              <Assignment role={role} index={i} key={role.company} />
             ))}
           </ol>
         </div>
@@ -134,30 +132,14 @@ export default function Home() {
             Selected <em>work</em>
           </h2>
           <Work
-            items={projects.map((project, i) => ({
+            items={projects.map((project) => ({
               slug: project.slug,
               group: project.group,
-              card: <ProjectCard project={project} index={i} />,
+              card: <ProjectCard project={project} />,
             }))}
           />
         </div>
       </section>
-      <div className="gallery" aria-hidden="true">
-        {[
-          ['dawn', 'orbit', 'crest', 'open', 'dusk', 'relic'],
-          ['open', 'crest', 'relic', 'dusk', 'orbit', 'dawn'],
-        ].map((strip, i) => (
-          <Strip key={i} reverse={i === 1}>
-            {strip.concat(strip).map((item, j) => (
-              <div key={j} className={'tile ' + item}>
-                {['orbit', 'open', 'relic'].includes(item) && (
-                  <Image unoptimized width={480} height={480} alt="" src={'/' + item + '.webp'} />
-                )}
-              </div>
-            ))}
-          </Strip>
-        ))}
-      </div>
       <section id="thinking" className="wrap">
         <h2>
           How I <em>work</em>
@@ -171,7 +153,7 @@ export default function Home() {
             </Entry>
           ))}
         </div>
-        <dl className="skills">
+        <dl id="skills" className="skills">
           {skills.map(([name, description]) => (
             <div key={name}>
               <dt className="small">{name}</dt>

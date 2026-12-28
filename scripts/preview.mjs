@@ -37,6 +37,14 @@ try {
       await page.locator('a.live-link').getAttribute('href'),
       'https://flicksy-wheat.vercel.app',
     )
+    assert.equal(await page.locator('#experience .assignment').count(), 4)
+    assert.doesNotMatch(await page.locator('#experience').textContent(), /teaching assistant/i)
+    const prev = page.getByRole('button', { name: 'Previous card' })
+    await prev.click()
+    await prev.click()
+    await page.getByLabel('1 of 3 desert secrets found').waitFor({ timeout: 3500 })
+    await button.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(650)
     await button.focus()
     if (width === 390) await button.tap()
     else await page.keyboard.press('Enter')
@@ -47,6 +55,18 @@ try {
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press('Space')
     assert.equal(await button.getAttribute('aria-pressed'), 'false')
+    const input = page.locator('.terminal input')
+    await input.fill('spice')
+    await input.press('Enter')
+    await page.getByLabel('3 of 3 desert secrets found').click({ timeout: 4500 })
+    await page.getByRole('button', { name: 'Start the eclipse' }).click({ timeout: 4500 })
+    assert.equal(await page.locator('html.eclipse').count(), 1)
+    await page.getByRole('button', { name: 'Restore the sun' }).click()
+    await page.keyboard.press('Escape')
+    const detail = page.locator('.assignment button').first()
+    await detail.click()
+    assert.equal(await detail.getAttribute('aria-expanded'), 'true')
+    await detail.click()
     for (const [filter, count] of [
       ['Products', 2],
       ['Consulting', 3],

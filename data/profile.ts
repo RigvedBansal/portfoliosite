@@ -42,6 +42,7 @@ type Role = {
   period: string
   company: string
   title: string
+  highlight: string
   body?: string
   work?: { name: string; slug: string }[]
 }
@@ -53,14 +54,18 @@ export const roles: readonly Role[] = [
     period: 'Dec 2026 – Feb 2027',
     company: 'Leapath',
     title: 'Founder’s Office Intern, GTM & Strategy · Remote',
-    body: 'Leapath sells an AI placement-readiness platform to university career services teams. I work directly with the founder to define our ideal customer profile and write our positioning and messaging. I wrote the GTM strategy document the company uses. I own the funnel metrics and bring market and competitor research to our weekly strategy and domain selection calls.',
+    highlight:
+      'I wrote the go-to-market strategy Leapath uses to sell to university career services teams.',
+    body: 'Leapath sells an AI placement-readiness platform to university career services teams. I work directly with the founder to define our ideal customer profile and write our positioning and messaging. I own the funnel metrics and bring market and competitor research to our weekly strategy and domain selection calls.',
   },
   {
     start: '2026-07',
     period: 'Jul 2026 – Present',
     company: 'BITS Pilani Consulting Club',
     title: 'Senior Associate',
-    body: 'I joined as a Junior Associate and was promoted the same year. I run client engagements, take responsibility for what we send to clients and train junior associates by reviewing their work. As project director for HoardSpace, I manage the client relationship, the team and the six-week schedule.',
+    highlight:
+      'I lead seven students on HoardSpace and own the client relationship, timeline and deliverables.',
+    body: 'I joined as a Junior Associate and was promoted the same year. I run client engagements, take responsibility for what we send to clients and train junior associates by reviewing their work.',
     work: [
       { name: 'HoardSpace', slug: 'hoardspace' },
       { name: 'ProPlant', slug: 'proplant' },
@@ -71,22 +76,16 @@ export const roles: readonly Role[] = [
     period: 'Oct 2026 – Present',
     company: '180 Degrees Consulting',
     title: 'Associate Consultant',
-    body: 'I was one of six associates selected on campus from roughly 1,200 applicants. For NOSH, I planned how customers would browse the store and how the team would keep it up to date after handover.',
+    highlight: 'I was one of six associates selected on campus from roughly 1,200 applicants.',
+    body: 'For NOSH, I planned how customers would browse the store and how the team would keep it up to date after handover.',
     work: [{ name: 'NOSH', slug: 'nosh' }],
-  },
-  {
-    start: '2026-08',
-    end: '2026-12',
-    period: 'Aug – Dec 2026',
-    company: 'BITS Pilani',
-    title: 'Undergraduate Teaching Assistant',
   },
   {
     start: null, // TODO: Confirm the dates of the Srajan role.
     period: 'Earlier',
     company: 'Srajan',
     title: 'Technical Associate',
-    body: 'I built the school website and its digital platforms.',
+    highlight: 'I built the school website and its digital platforms.',
   },
 ]
 
