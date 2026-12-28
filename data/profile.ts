@@ -22,12 +22,6 @@ export const education = [
       'Second year of a five-year dual degree. B.E. Mathematics and Computing and M.Sc. Chemistry.',
     score: '8.19 CGPA',
   },
-  {
-    school: 'Apeejay School, Nerul',
-    date: '2022',
-    details: 'CBSE Class X · Navi Mumbai',
-    score: '91.8%',
-  },
 ] as const
 
 export const skills = [
@@ -88,13 +82,6 @@ export const roles: readonly Role[] = [
     highlight: 'I built the school website and its digital platforms.',
   },
 ]
-
-export const facts = [
-  ['1 of 6', 'Selected by 180DC from ~1,200'],
-  ['7', 'Students I lead on HoardSpace'],
-  ['2', 'Live products I built'],
-  ['FRM I', 'Cleared August 2026'],
-] as const
 
 export const principles = [
   [

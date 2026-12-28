@@ -46,7 +46,7 @@ The production domain is [rigvedkbansal.com](https://rigvedkbansal.com). Product
 
 ## Edit content
 
-- `data/profile.ts` contains the bio, contact details, roles, education, principles and facts.
+- `data/profile.ts` contains the bio, contact details, roles, education and principles.
 - `data/projects.ts` supplies the five routes. Each project distinguishes work delivered from work planned. Unknown quantitative outcomes are null with TODO comments. CampusKit external URLs are intentionally unset. Flicksy links directly to the live app.
 - `components/Objects.tsx` contains the interactive illustrations. Filter the work list by Consulting or Products, or open each case study directly.
 - Run `npm run social` after changing titles or artwork to regenerate all six social cards. Geist and Geist Mono are self-hosted. Social cards use Newsreader and Geist with their licenses in `app/fonts`.

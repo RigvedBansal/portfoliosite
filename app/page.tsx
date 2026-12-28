@@ -8,7 +8,7 @@ import { ProjectObject } from '@/components/Objects'
 import { Arrow } from '@/components/Arrow'
 import { Entry, Magnet, Reading } from '@/components/Motion'
 import { Work } from '@/components/Work'
-import { facts, principles, profile, roles, education, skills } from '@/data/profile'
+import { principles, profile, roles, education, skills } from '@/data/profile'
 import { projects, type Project } from '@/data/projects'
 
 export const metadata = pageMeta()
@@ -79,19 +79,11 @@ export default function Home() {
           </div>
           <Collection />
         </div>
-        <a className="scroll-link small" href="#facts">
+        <a className="scroll-link small" href="#about">
           <Arrow angle={135} />
           Scroll for the full portfolio
         </a>
       </section>
-      <dl className="facts wrap" id="facts">
-        {facts.map(([value, label], i) => (
-          <Entry key={label} delay={i * 80}>
-            <dt className="small">{label}</dt>
-            <dd>{value}</dd>
-          </Entry>
-        ))}
-      </dl>
       <section className="about wrap" id="about">
         <div className="small location">{profile.city} · Pilani during term</div>
         <h2>

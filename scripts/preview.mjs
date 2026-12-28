@@ -31,6 +31,9 @@ try {
     await page.waitForTimeout(1100)
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
     await page.screenshot({ path: 'screenshots/home-' + width + '.png', fullPage: true })
+    assert.equal(await page.locator('.hero + #about').count(), 1)
+    assert.equal(await page.locator('.scroll-link').getAttribute('href'), '#about')
+    assert.deepEqual(await page.locator('.education-row h3').allTextContents(), ['BITS Pilani'])
     const button = page.locator('.solar-button')
     assert.match(await page.locator('main').innerText(), /8.19 CGPA/)
     assert.equal(
