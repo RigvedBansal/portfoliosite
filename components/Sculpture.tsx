@@ -198,7 +198,7 @@ export function Sculpture() {
     <button
       ref={holder}
       type="button"
-      className="relic"
+      className="solar-button"
       aria-label="Open solar relic"
       aria-pressed={opened}
       aria-describedby="instructions"

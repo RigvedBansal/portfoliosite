@@ -1,3 +1,5 @@
+import { pageMeta } from '@/lib/metadata'
+import { ProjectObject } from '@/components/Objects'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { projects } from '@/data/projects'
@@ -10,7 +12,7 @@ async function getProject({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const p = await getProject(props)
-  return { title: p.title, description: p.description }
+  return pageMeta(p)
 }
 export default async function CaseStudy(props: Props) {
   const p = await getProject(props)
@@ -20,11 +22,16 @@ export default async function CaseStudy(props: Props) {
       <Link href="/#work" className="small">
         ← Selected work
       </Link>
-      <h1>
-        {p.title}
-        <span>.</span>
-      </h1>
-      <p>{p.description}</p>
+      <div className="study-title">
+        <div>
+          <h1>
+            {p.title}
+            <span>.</span>
+          </h1>
+          <p>{p.description}</p>
+        </div>
+        <ProjectObject id={p.slug} />
+      </div>
       <div className="my-16">
         {[
           ['The problem', p.problem],

@@ -35,7 +35,7 @@ export const facts = [
   ['02', 'Degrees in progress'],
   [String(roles.length).padStart(2, '0'), 'Current roles'],
   ['2030', 'Graduating class'],
-  ['FRM I', 'Part I candidate'],
+  ['FRM', 'Part I candidate'],
 ] as const
 
 export const principles = [

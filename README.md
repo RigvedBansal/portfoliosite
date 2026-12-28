@@ -1,0 +1,57 @@
+# Rigved Bansal
+
+[Live portfolio](https://rigvedkbansal.com) · [1440px home page](screenshots/home-1440.png) · [390px home page](screenshots/home-390.png)
+
+A static Next.js 15 App Router portfolio with TypeScript, Tailwind CSS, Framer Motion and a single Three.js scene. The home page and five case studies are generated at build time. There is no CMS and no runtime service or API key is needed.
+
+## Run locally
+
+Use Node.js 24 and npm. From the repository root run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). To run the production build on the test port, stop the development server first.
+
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm start -- --hostname 127.0.0.1 --port 3456
+```
+
+In a second terminal, run
+
+```sh
+npx playwright install chromium
+npm test
+npm run audit:mobile
+```
+
+The Playwright run captures both full-page PNGs in `screenshots/`, exercises the relic, keyboard, touch, copy and reduced-motion paths, and checks each case study and social image. Lighthouse prints the four scores and the temporary report path. The lab numbers vary with the machine and network.
+
+## Deploy
+
+The production project on Vercel is `portfoliosite`, linked to the GitHub repository's main branch. Push reviewed changes to main to deploy. For a separate checkout, import the repo into Vercel, choose the repository root, the Next.js preset and Node 24, then deploy using the default build command. For a manual release to the existing project use
+
+```sh
+npx vercel link --project portfoliosite
+npx vercel deploy --prod
+```
+
+The production domain is [rigvedkbansal.com](https://rigvedkbansal.com). Production redirects for www and Vercel aliases live in `next.config.ts`. Change these and `data/profile.ts` before deploying on a different domain. The sitemap, robots and canonical URLs use the profile URL.
+
+## Edit content
+
+- `data/profile.ts` contains the bio, contact details, roles, education, principles and facts.
+- `data/projects.ts` supplies the five routes. Each result describes the deliverable. Unknown quantitative outcomes are null with TODO comments. CampusKit external URLs are intentionally unset. Flicksy is listed by name.
+- `components/Objects.tsx` contains the interactive illustrations. The NIFTY surface is abstract and contains no backtest data.
+- Run `npm run social` after changing titles or artwork to regenerate all six social cards. Newsreader and Geist are self-hosted with their licenses in `app/fonts`.
+
+## Artwork and interaction
+
+Select the solar relic to separate its halves. Drag horizontally or press the left and right arrows to turn it. Home resets its rotation. The scene renders only when responding to input and settling. Reduced motion and browsers without WebGL use static closed and opened views.
+
+The editable scene is [art/solar-relic.blend](art/solar-relic.blend). [art/relic.py](art/relic.py) rebuilds the six Blender collections and exports their triangle streams to `public/relic.bin`. To reproduce the mesh use Python 3.13 with `bpy==5.2.6` in a virtual environment, then run `python art/relic.py`. This regenerates both the Blender file and the mesh. Run `npm run renders` followed by `npm run social` to refresh the WebGL posters and share images. The [panorama and generation prompt](art/README.md) are included. Normal builds use the checked-in assets and do not require Blender.

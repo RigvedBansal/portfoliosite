@@ -32,7 +32,10 @@ try {
       window.stage.render(...pose)
       return document.querySelector('canvas').toDataURL().split(',')[1]
     }, state)
-    const output = await sharp(Buffer.from(base64, 'base64')).webp({ quality: 92 }).toBuffer()
+    const output = await sharp(Buffer.from(base64, 'base64'))
+      .resize(file === 'orbit' ? 790 : 960)
+      .webp({ quality: 83 })
+      .toBuffer()
     writeFileSync('public/' + file + '.webp', output)
   }
 } finally {

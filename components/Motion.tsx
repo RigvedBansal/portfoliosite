@@ -4,6 +4,7 @@ import {
   LazyMotion,
   domAnimation,
   MotionConfig,
+  type MotionStyle,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -101,7 +102,7 @@ export function Reading({ text }: { text: string }) {
     <m.p
       ref={target}
       className="reading"
-      style={reduced ? undefined : ({ '--read': reveal } as never)}
+      style={reduced ? undefined : ({ '--read': reveal } as MotionStyle)}
     >
       {words.map((word, i) => (
         <span style={{ '--i': i } as CSSProperties} key={i}>

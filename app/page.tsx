@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/metadata'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Sculpture } from '@/components/Sculpture'
@@ -6,6 +7,8 @@ import { Arrow } from '@/components/Arrow'
 import { Entry, Magnet, Reading, Strip, StackCard } from '@/components/Motion'
 import { facts, principles, profile, roles } from '@/data/profile'
 import { projects } from '@/data/projects'
+
+export const metadata = pageMeta()
 
 export default function Home() {
   return (
