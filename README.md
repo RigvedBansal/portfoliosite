@@ -53,11 +53,11 @@ The production domain is [rigvedkbansal.com](https://rigvedkbansal.com). Product
 
 ## Artwork and interaction
 
-The starting view takes inspiration from [Rishabh Jalan’s board](https://rishabhjalan.me/). The hexagonal tray, miniatures and dunes are original. Pick any tile or throw the die by dragging, clicking or pressing Enter. A short, dismissible story links straight to that section. The die settles on a random chapter and skips its throw animation with reduced motion. The eyes in the sand have opinions.
+The Board view takes inspiration from [Rishabh Jalan’s board](https://rishabhjalan.me/). The hexagonal tray, miniatures and dunes are original. Pick any tile or throw the die by dragging, clicking or pressing Enter. A short, dismissible story links straight to that section. The die settles on a random chapter and skips its throw animation with reduced motion. The eyes in the sand have opinions.
 
 The Blender source for the seven transparent layers in `public/table/` is [art/table.py](art/table.py). Run `python art/table.py` with the Blender environment described below. A CSS cube handles the throw, keeping WebGL reserved for the solar relic.
 
-Select **Deck** for the night view. The chapter deck and experience cards draw on [Ayushya’s portfolio design guide](https://github.com/Ayushya16/Ayushya-Design-Repository). The six original desert prints are mapped in `data/chapters.ts`. Swipe, scroll horizontally or use the arrows to change cards. Open the front card to jump to its section. The diamond in the navigation opens three hints. Completing them unlocks eclipse mode. The terminal recognises a short local list of commands and never executes or sends input.
+The default **Deck** view is an eight-card spiral. Scroll vertically, drag, swipe or use the arrow keys. Open a card to browse the stack. Escape returns to the spiral. The bottom hint links to the continuous page. Edit the reader in `data/deck.ts`. Run `python art/deck.py` to render the eight miniatures. Anek Latin is bundled with its OFL license. The chapter deck and experience cards draw on [Ayushya’s portfolio design guide](https://github.com/Ayushya16/Ayushya-Design-Repository). The six original board preview prints are mapped in `data/chapters.ts`. The diamond in the navigation opens three hints. Completing them unlocks eclipse mode. The terminal recognises a short local list of commands and never executes or sends input.
 
 In About, select the solar relic to separate its halves and reveal one of the hidden desert jokes. Drag horizontally or press the left and right arrows to turn it. Home resets its rotation. The scene renders only when responding to input and settling. Reduced motion and browsers without WebGL use static closed and opened views.
 

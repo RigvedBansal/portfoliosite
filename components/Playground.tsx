@@ -63,8 +63,8 @@ function Desert() {
 }
 
 export function Playground() {
-  const [deck, setDeck] = useState(false)
-  const [index, setIndex] = useState(0)
+  const [deck, setDeck] = useState(true)
+  const [reset, setReset] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [rolled, setRolled] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -74,13 +74,13 @@ export function Playground() {
   const thrower = useRef<HTMLSpanElement>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
   const pending = useRef<Animation[]>([])
-  const chapter = chapters[index]
+
   const destination = chapters[selected ?? 0]
 
   useEffect(() => {
     const animations = pending.current
     function eclipse() {
-      setIndex(0)
+      setReset((n) => n + 1)
       setDeck(true)
     }
     window.addEventListener('eclipse', eclipse)
@@ -95,7 +95,7 @@ export function Playground() {
 
   function showTile(n: number, random = false) {
     if (n === 4) window.dispatchEvent(new CustomEvent('discover', { detail: 0 }))
-    setIndex(n)
+
     setRolled(random)
     setSelected(n)
   }
@@ -151,6 +151,7 @@ export function Playground() {
   }
   function changeMode(next: boolean) {
     if (busy) return
+    if (next && deck) setReset((n) => n + 1)
     setDeck(next)
   }
   return (
@@ -190,182 +191,153 @@ export function Playground() {
         </button>
       </div>
       {deck ? (
-        <Image
-          className="desert"
-          loading="eager"
-          unoptimized
-          src="/desert.webp"
-          fill
-          alt="A gust of wind over the dunes at sunset."
-        />
+        <Collection key={reset} />
       ) : (
-        <Desert />
-      )}
-      <div className="wrap hero-inner">
-        {deck ? (
-          <div className="hero-copy chapter-info">
-            <h1 className="sr-only">Rigved Bansal</h1>
-            <div key={index} className="chapter-n" aria-hidden="true">
-              0{index + 1}
-              <span> / 06</span>
-            </div>
-            <h2>{chapter.title}</h2>
-            <p>{chapter.line}</p>
-            <div className="calls">
-              <a className="pill" href={'#' + chapter.id}>
-                {chapter.action} <Arrow angle={90} />
-              </a>
-              <button onClick={() => changeMode(false)} className="quiet">
-                Back to board
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="hero-copy board-copy">
-            <div className="location small">BITS Pilani ’30 · Mumbai, India</div>
-            <h1>
-              Rigved <br />
-              Bansal<span>.</span>
-            </h1>
-            <p>{profile.intro}</p>
-            <div className="calls">
-              <button
-                className="roll-now"
-                aria-haspopup="dialog"
-                onClick={() => toss()}
-                disabled={busy}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="21"
-                  height="21"
-                  fill="currentColor"
-                  aria-hidden="true"
+        <>
+          <Desert />
+          <div className="wrap hero-inner">
+            <div className="hero-copy board-copy">
+              <div className="location small">BITS Pilani ’30 · Mumbai, India</div>
+              <h1>
+                Rigved <br />
+                Bansal<span>.</span>
+              </h1>
+              <p>{profile.intro}</p>
+              <div className="calls">
+                <button
+                  className="roll-now"
+                  aria-haspopup="dialog"
+                  onClick={() => toss()}
+                  disabled={busy}
                 >
-                  <g transform="rotate(-14 12 12)">
-                    <rect
-                      x="3"
-                      y="3"
-                      width="18"
-                      height="18"
-                      rx="4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    />
-                    <circle cx="8" cy="8" r="1.5" />
-                    <circle cx="16" cy="16" r="1.5" />
-                    <circle cx="12" cy="12" r="1.5" />
-                  </g>
-                </svg>
-                {busy ? 'Rolling…' : 'Roll the die'}
-              </button>
-              <Magnet href="#work" className="quiet">
-                See my work <Arrow angle={90} />
-              </Magnet>
-            </div>
-            <div className="throw-tip">Pick a tile or throw the die yourself.</div>
-          </div>
-        )}
-        {deck ? (
-          <Collection index={index} setIndex={setIndex} />
-        ) : (
-          <div className="board-shell">
-            <div className="game-table" role="group" aria-label="Six places to explore">
-              <Image
-                src="/table/tray.webp"
-                fetchPriority="high"
-                loading="eager"
-                alt=""
-                width={1440}
-                height={1176}
-                unoptimized
-                className="wood"
-              />
-              {chapters.map(({ tile, id }, i) => (
-                <div
-                  className="station"
-                  key={id}
-                  style={
-                    {
-                      '--x': locations[i][0] + '%',
-                      '--y': locations[i][1] + '%',
-                      '--d': i * 45 + 'ms',
-                    } as CSSProperties
-                  }
-                >
-                  <Image
-                    src={'/table/' + i + '.webp'}
-                    alt=""
-                    width={490}
-                    height={629}
-                    loading="eager"
-                    unoptimized
-                    draggable={false}
-                  />
-                  <button
-                    disabled={busy}
-                    onClick={() => showTile(i)}
-                    aria-label={'Explore ' + tile}
-                    aria-haspopup="dialog"
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="21"
+                    height="21"
+                    fill="currentColor"
+                    aria-hidden="true"
                   >
-                    <span>{tile}</span>
-                  </button>
-                </div>
-              ))}
-              <button
-                className="die"
-                aria-label="Throw the die"
-                aria-haspopup="dialog"
-                disabled={busy}
-                onPointerDown={(e) => {
-                  if (e.button || busy || !e.isPrimary) return
-                  e.currentTarget.setPointerCapture(e.pointerId)
-                  start.current = { x: e.clientX, y: e.clientY }
-                }}
-                onPointerMove={(e) => {
-                  if (!start.current || !thrower.current || !e.isPrimary) return
-                  const m = e.currentTarget.offsetWidth * 1.5
-                  const cap = (x: number) => Math.min(m, Math.max(-m, x))
-                  thrower.current.style.translate =
-                    cap(e.clientX - start.current.x) +
-                    'px ' +
-                    cap(e.clientY - start.current.y) +
-                    'px'
-                }}
-                onPointerUp={end}
-                onPointerCancel={end}
-                onLostPointerCapture={end}
-                onClick={(e) => {
-                  if (!e.detail) toss()
-                }}
-              >
-                <span className="flight" ref={thrower}>
-                  <span className="die-angle">
-                    <span className="cube" style={{ transform: facing(face) }} ref={cube}>
-                      {faces.map((dots, k) => (
-                        <span className={'die-face face-' + k} key={k}>
-                          {dots.map((j) => (
-                            <i
-                              key={j}
-                              style={{ gridColumn: 1 + ((j - 1) % 3), gridRow: Math.ceil(j / 3) }}
-                            />
-                          ))}
-                        </span>
-                      ))}
+                    <g transform="rotate(-14 12 12)">
+                      <rect
+                        x="3"
+                        y="3"
+                        width="18"
+                        height="18"
+                        rx="4"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      />
+                      <circle cx="8" cy="8" r="1.5" />
+                      <circle cx="16" cy="16" r="1.5" />
+                      <circle cx="12" cy="12" r="1.5" />
+                    </g>
+                  </svg>
+                  {busy ? 'Rolling…' : 'Roll the die'}
+                </button>
+                <Magnet href="#work" className="quiet">
+                  See my work <Arrow angle={90} />
+                </Magnet>
+              </div>
+              <div className="throw-tip">Pick a tile or throw the die yourself.</div>
+            </div>
+            <div className="board-shell">
+              <div className="game-table" role="group" aria-label="Six places to explore">
+                <Image
+                  src="/table/tray.webp"
+                  fetchPriority="high"
+                  loading="eager"
+                  alt=""
+                  width={1440}
+                  height={1176}
+                  unoptimized
+                  className="wood"
+                />
+                {chapters.map(({ tile, id }, i) => (
+                  <div
+                    className="station"
+                    key={id}
+                    style={
+                      {
+                        '--x': locations[i][0] + '%',
+                        '--y': locations[i][1] + '%',
+                        '--d': i * 45 + 'ms',
+                      } as CSSProperties
+                    }
+                  >
+                    <Image
+                      src={'/table/' + i + '.webp'}
+                      alt=""
+                      width={490}
+                      height={629}
+                      loading="eager"
+                      unoptimized
+                      draggable={false}
+                    />
+                    <button
+                      disabled={busy}
+                      onClick={() => showTile(i)}
+                      aria-label={'Explore ' + tile}
+                      aria-haspopup="dialog"
+                    >
+                      <span>{tile}</span>
+                    </button>
+                  </div>
+                ))}
+                <button
+                  className="die"
+                  aria-label="Throw the die"
+                  aria-haspopup="dialog"
+                  disabled={busy}
+                  onPointerDown={(e) => {
+                    if (e.button || busy || !e.isPrimary) return
+                    e.currentTarget.setPointerCapture(e.pointerId)
+                    start.current = { x: e.clientX, y: e.clientY }
+                  }}
+                  onPointerMove={(e) => {
+                    if (!start.current || !thrower.current || !e.isPrimary) return
+                    const m = e.currentTarget.offsetWidth * 1.5
+                    const cap = (x: number) => Math.min(m, Math.max(-m, x))
+                    thrower.current.style.translate =
+                      cap(e.clientX - start.current.x) +
+                      'px ' +
+                      cap(e.clientY - start.current.y) +
+                      'px'
+                  }}
+                  onPointerUp={end}
+                  onPointerCancel={end}
+                  onLostPointerCapture={end}
+                  onClick={(e) => {
+                    if (!e.detail) toss()
+                  }}
+                >
+                  <span className="flight" ref={thrower}>
+                    <span className="die-angle">
+                      <span className="cube" style={{ transform: facing(face) }} ref={cube}>
+                        {faces.map((dots, k) => (
+                          <span className={'die-face face-' + k} key={k}>
+                            {dots.map((j) => (
+                              <i
+                                key={j}
+                                style={{ gridColumn: 1 + ((j - 1) % 3), gridRow: Math.ceil(j / 3) }}
+                              />
+                            ))}
+                          </span>
+                        ))}
+                      </span>
                     </span>
                   </span>
-                </span>
-              </button>
+                </button>
+              </div>
             </div>
           </div>
-        )}
-      </div>
-      {!deck && <SandGuest />}
-      <a className="scroll-link small" href="#about">
-        <Arrow angle={135} />
-        {deck ? 'Swipe the cards or scroll for everything' : 'Just scrolling? That works too.'}
-      </a>
+          <SandGuest />
+          <a className="scroll-link small" href="#about">
+            <Arrow angle={135} />
+            Just scrolling? That works too.
+          </a>
+        </>
+      )}
       <dialog
         ref={modal}
         aria-labelledby="tile-title"

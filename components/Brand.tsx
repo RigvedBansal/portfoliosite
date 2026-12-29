@@ -8,7 +8,7 @@ export function Brand() {
         <path d="M1 32 15 17l7 8.5L29 17l14 15-14-9-7 9-7-9Z" fill="currentColor" />
         <path d="M6 34h32M13 38h18" stroke="currentColor" strokeWidth="1.5" />
       </svg>
-      <span>RB</span>
+      <span>Rigved Bansal</span>
     </Link>
   )
 }

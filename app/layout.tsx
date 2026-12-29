@@ -10,6 +10,13 @@ import { Brand } from '@/components/Brand'
 import './globals.css'
 import './collection.css'
 import './playground.css'
+import './deck.css'
+const anek = localFont({
+  src: './fonts/anek.woff2',
+  variable: '--anek',
+  display: 'block',
+  weight: '100 800',
+})
 
 const mono = localFont({
   src: './fonts/geist-mono.woff2',
@@ -23,7 +30,7 @@ const sans = localFont({
   display: 'block',
   weight: '100 900',
 })
-export const viewport: Viewport = { themeColor: '#ffdea6' }
+export const viewport: Viewport = { themeColor: '#61330c' }
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
   title: {
@@ -35,7 +42,7 @@ export const metadata: Metadata = {
 }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={mono.variable + ' ' + sans.variable}>
+    <html lang="en" className={anek.variable + ' ' + mono.variable + ' ' + sans.variable}>
       <body id="top" className="font-sans antialiased">
         <Motion>
           <a className="skip" href="#main">
