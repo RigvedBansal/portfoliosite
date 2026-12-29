@@ -1,24 +1,22 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Arrow } from './Arrow'
 import { chapters } from '@/data/chapters'
 
 const length = chapters.length
 const wrap = (n: number) => ((n % length) + length) % length
-export function Collection() {
-  const [index, setIndex] = useState(0)
+export function Collection({
+  index,
+  setIndex,
+}: {
+  index: number
+  setIndex: React.Dispatch<React.SetStateAction<number>>
+}) {
   const stage = useRef<HTMLDivElement>(null)
   const start = useRef<number | null>(null)
   const swiped = useRef(false)
   const current = chapters[index]
-  useEffect(() => {
-    function reset() {
-      setIndex(0)
-    }
-    window.addEventListener('eclipse', reset)
-    return () => window.removeEventListener('eclipse', reset)
-  }, [])
   useEffect(() => {
     if (stage.current?.contains(document.activeElement))
       stage.current
@@ -33,17 +31,17 @@ export function Collection() {
   }
   useEffect(() => {
     const region = stage.current!
-    let last = 0
+    let last = -Infinity
     function wheel(e: WheelEvent) {
       if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
       e.preventDefault()
       const now = performance.now()
-      if (now - last > 180) move(Math.sign(e.deltaX))
+      if (now - last > 180) setIndex((n) => wrap(n + Math.sign(e.deltaX)))
       last = now
     }
     region.addEventListener('wheel', wheel, { passive: false })
     return () => region.removeEventListener('wheel', wheel)
-  }, [])
+  }, [setIndex])
   return (
     <div
       className="collection"

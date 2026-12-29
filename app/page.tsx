@@ -1,12 +1,11 @@
 import { pageMeta } from '@/lib/metadata'
 import Link from 'next/link'
-import Image from 'next/image'
 import { Assignment } from '@/components/Assignment'
-import { Collection } from '@/components/Collection'
+import { Playground } from '@/components/Playground'
 import { Sculpture } from '@/components/Sculpture'
 import { ProjectObject } from '@/components/Objects'
 import { Arrow } from '@/components/Arrow'
-import { Entry, Magnet, Reading } from '@/components/Motion'
+import { Entry, Reading } from '@/components/Motion'
 import { Work } from '@/components/Work'
 import { principles, profile, roles, education, skills } from '@/data/profile'
 import { projects, type Project } from '@/data/projects'
@@ -47,43 +46,7 @@ function ProjectCard({ project }: { project: Project }) {
 export default function Home() {
   return (
     <main id="main">
-      <section className="hero">
-        <picture>
-          <source media="(max-width: 759px)" srcSet="/desert-small.webp" />
-          <Image
-            className="desert"
-            loading="eager"
-            fetchPriority="high"
-            unoptimized
-            src="/desert.webp"
-            fill
-            alt="Wind lifts sand from the crests of orange dunes beneath a dark sky."
-          />
-        </picture>
-        <div className="wrap hero-inner">
-          <div className="hero-copy">
-            <div className="location small">{profile.city} · BITS Pilani ’30</div>
-            <h1>
-              Rigved <br />
-              Bansal<span>.</span>
-            </h1>
-            <p>{profile.intro}</p>
-            <div className="calls">
-              <Magnet href="#work" className="pill">
-                Explore work <Arrow angle={90} />
-              </Magnet>
-              <a href="#contact" className="quiet">
-                Get in touch <Arrow />
-              </a>
-            </div>
-          </div>
-          <Collection />
-        </div>
-        <a className="scroll-link small" href="#about">
-          <Arrow angle={135} />
-          Scroll for the full portfolio
-        </a>
-      </section>
+      <Playground />
       <section className="about wrap" id="about">
         <div className="small location">{profile.city} · Pilani during term</div>
         <h2>

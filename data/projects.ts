@@ -27,11 +27,11 @@ export const projects: readonly Project[] = [
     role: 'Project Director · BITS Pilani Consulting Club',
     status: 'Jan – Feb 2027',
     description:
-      'I’m leading seven students through a six-week study of outdoor advertising marketplaces to decide what HoardSpace should pilot first.',
+      'Who sells the space on a billboard? I’m leading seven students through a six-week study of that market to work out what HoardSpace should try first.',
     sections: [
       {
         title: 'The brief',
-        text: 'HoardSpace wants to know where it can compete in out-of-home and digital out-of-home advertising. The useful question for the client is which gap is worth testing, what it would take to run a pilot and how much impact to expect.',
+        text: 'A list of competitors is easy to put on a slide. The harder part is finding something advertisers need that those competitors don’t offer. We’re looking at both conventional and digital out-of-home advertising.',
       },
       {
         title: 'My role',
@@ -39,7 +39,7 @@ export const projects: readonly Project[] = [
       },
       {
         title: 'The six-week plan',
-        text: 'Each milestone feeds the next decision. The final handover will include a recommendation, an implementation plan and a quantified estimate of the expected impact.',
+        text: 'At handover we owe the client a recommendation, a plan to put it into practice and an estimate of the impact. Here’s how we get there.',
         points: [
           ['01 · Research', 'Set the scope and divide the research across the team.'],
           ['02 · Benchmarking', 'Compare how competing marketplaces serve advertisers.'],
@@ -62,15 +62,15 @@ export const projects: readonly Project[] = [
     role: 'Founder & builder',
     status: 'Live · Open source',
     description:
-      'One tool for course files, deadlines, exam seats and calendar updates at BITS. A student can set it up on a free account without my help.',
+      'I built a tool that finds my course files, deadlines and exam seat at BITS. I still have to sit the exam.',
     sections: [
       {
         title: 'The problem',
-        text: 'At BITS, a course file, an exam seat and a course evaluation can each live in a different system. Even after you find the right email, you still have to put the date in your calendar.',
+        text: '“Where’s my exam?” shouldn’t be a research project. At BITS the seating plan lives in one system, course material in another, and evaluation dates can turn up in your inbox.',
       },
       {
         title: 'What I built',
-        text: 'I built CampusKit to handle those routines across the systems students already use.',
+        text: 'I gave CampusKit the legwork across five systems.',
         points: [
           ['Nalanda & StudyDeck', 'Pull course material, announcements and deadlines.'],
           ['AUGSD', 'Look up exam seating and timetables.'],
@@ -101,11 +101,11 @@ export const projects: readonly Project[] = [
     role: 'Founder & builder',
     status: 'Live on Vercel',
     description:
-      'Drop a link in the group chat. Everyone votes privately on up to ten films. Flicksy picks one nobody vetoed, ideally before dinner.',
+      '“Anything works.” Three suggestions later, apparently nothing works. Flicksy lets friends vote privately and picks a film nobody vetoed.',
     sections: [
       {
         title: 'The problem',
-        text: 'A film can win the most votes and still be the one someone refuses to watch. I wanted the group to agree on a film before dinner, without making everyone sign up for another app.',
+        text: 'The film with the most votes can still be the one someone refuses to watch. So I started with a veto. If we could find one film everyone was willing to watch, we might actually start it before dinner.',
       },
       {
         title: 'Two ways to pick',
@@ -136,7 +136,7 @@ export const projects: readonly Project[] = [
     role: 'Associate Consultant · 180 Degrees Consulting',
     status: 'Storefront plan',
     description:
-      'I planned how shoppers would find products and how the NOSH team could keep its direct-to-consumer store up to date.',
+      'A shopper should find a product. The NOSH team should be able to edit the page without calling a consultant. I planned for both.',
     sections: [
       {
         title: 'The brief',
@@ -144,7 +144,7 @@ export const projects: readonly Project[] = [
       },
       {
         title: 'What I planned',
-        text: 'I worked through the store from both sides, starting with how a customer finds an item and ending with how someone at NOSH keeps that item up to date.',
+        text: 'I mapped the path from the catalogue to a product page, then worked backwards from that page to the person responsible for updating it.',
         points: [
           ['Catalogue', 'Organise products and map out how customers navigate between them.'],
           [
@@ -159,7 +159,7 @@ export const projects: readonly Project[] = [
       },
       {
         title: 'The handover',
-        text: 'I put the navigation, product page design and update process together in the storefront plan. Keeping the maintenance steps alongside the design gave NOSH a way to manage routine changes without calling a consultant.',
+        text: 'I put the proposed catalogue, navigation and product pages in the plan alongside instructions for making changes. The test was whether the NOSH team could run the store after we left.',
       },
     ],
     metrics: { outcome: null }, // TODO: Confirm whether NOSH launched and measured an outcome.
@@ -172,19 +172,19 @@ export const projects: readonly Project[] = [
     role: 'BITS Pilani Consulting Club',
     status: 'In progress',
     description:
-      'I turned ProPlant’s storefront requirements into a build and launch proposal. We’re reviewing it with the client through February.',
+      'Wanting an online store is the easy bit. I turned ProPlant’s requirements into a proposal for what to build and how to launch it.',
     sections: [
       {
         title: 'The brief',
-        text: 'ProPlant had a set of requirements for a proposed online store. The next decision was what to build and how to take it live.',
+        text: 'ProPlant wanted to sell directly to customers online. Before anyone started building, the team needed to agree on the scope of the storefront and how it would go live.',
       },
       {
         title: 'What I wrote',
-        text: 'I translated the requirements into a direct-to-consumer storefront proposal covering the build and the launch. It gives the team and the client a common plan to review.',
+        text: 'I put the build and the launch in one proposal. Now we can review a requirement and talk through what it means for launch in the same conversation.',
       },
       {
         title: 'Where it stands',
-        text: 'The proposal is under review. The engagement continues through February, with two regular checks.',
+        text: 'We’re still working with ProPlant through February. We keep two dates in the calendar.',
         points: [
           ['Every week', 'Review the proposal and progress with the client.'],
           ['Every two weeks', 'Identify blockers that could hold up the build or launch.'],

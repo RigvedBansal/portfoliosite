@@ -6,7 +6,7 @@ import { profile } from '@/data/profile'
 import { Arrow } from './Arrow'
 
 const hints = [
-  ['Find the observatory in the deck.', '/#top'],
+  ['Look inside Skills on the board or deck.', '/#top'],
   ['Open the solar relic in About.', '/#about'],
   ['Ask the terminal for spice.', '#contact'],
 ] as const
@@ -89,7 +89,10 @@ export function Secrets() {
 }
 
 const replies = {
-  help: 'Try work, email, github, linkedin or spice.',
+  help: 'Try work, email, github, linkedin, spice or movie.',
+  movie: 'You want me to pick? I built an entire website to get out of this.',
+  dune: 'Excellent choice. Now convince the group chat.',
+  water: 'On this planet? In this economy?',
   spice: 'The spice must flow. So must the cash.',
   email: profile.email,
   work: 'Five projects, from HoardSpace to Flicksy.',
@@ -97,6 +100,8 @@ const replies = {
   linkedin: 'Rigved Kamlesh Bansal on LinkedIn',
 }
 const destinations: Partial<Record<string, string>> = {
+  movie: 'https://flicksy-wheat.vercel.app',
+  dune: 'https://flicksy-wheat.vercel.app',
   email: 'mailto:' + profile.email,
   work: '/#work',
   github: profile.socials[0][1],
@@ -105,7 +110,9 @@ const destinations: Partial<Record<string, string>> = {
 export function Terminal() {
   const [command, change] = useState('help')
   const valid = Object.hasOwn(replies, command)
-  const label = valid ? replies[command as keyof typeof replies] : 'Unknown command. Try help.'
+  const label = valid
+    ? replies[command as keyof typeof replies]
+    : 'My powers of foresight end here. Try help.'
   const href = valid ? destinations[command] : undefined
   return (
     <form

@@ -9,6 +9,7 @@ import { Secrets, Terminal } from '@/components/Secrets'
 import { Brand } from '@/components/Brand'
 import './globals.css'
 import './collection.css'
+import './playground.css'
 
 const mono = localFont({
   src: './fonts/geist-mono.woff2',
@@ -22,7 +23,7 @@ const sans = localFont({
   display: 'block',
   weight: '100 900',
 })
-export const viewport: Viewport = { themeColor: '#0c0b09' }
+export const viewport: Viewport = { themeColor: '#ffdea6' }
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
   title: {
@@ -59,8 +60,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <div>
                   <div className="small location">{profile.city}</div>
                   <h2>
-                    Get in <em>touch</em>
+                    Your <em>move.</em>
                   </h2>
+                  <p className="invite">A project, a question, a better film than Dune?</p>
                   <Email />
                 </div>
                 <Terminal />

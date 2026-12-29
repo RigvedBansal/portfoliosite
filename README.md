@@ -31,7 +31,7 @@ node scripts/layout.mjs
 npm run audit:mobile
 ```
 
-The Playwright run captures both full-page PNGs in `screenshots/`, tests the deck, experience cards, terminal, eclipse, relic, keyboard, touch, copy and reduced-motion paths, and checks each case study and social image. The layout check covers 360, 390, 430, 768, 1280 and 1440 CSS pixels. Lighthouse prints the four scores and the temporary report path. The lab numbers vary with the machine and network.
+The Playwright run captures both full-page PNGs in `screenshots/`, tests throwing the die, the six tile dialogs, the deck, experience cards, terminal, eclipse, relic, keyboard, touch, copy and reduced-motion paths, and checks each case study and social image. The layout check covers 360, 390, 430, 768, 1280 and 1440 CSS pixels. Lighthouse prints the four scores and the temporary report path. The lab numbers vary with the machine and network.
 
 ## Deploy
 
@@ -53,7 +53,11 @@ The production domain is [rigvedkbansal.com](https://rigvedkbansal.com). Product
 
 ## Artwork and interaction
 
-The chapter deck and experience cards draw on [Ayushya’s portfolio design guide](https://github.com/Ayushya16/Ayushya-Design-Repository). The six original desert prints are mapped in `data/chapters.ts`. Swipe, scroll horizontally or use the arrows to change cards. Open the front card to jump to its section. The diamond in the navigation opens three hints. Completing them unlocks eclipse mode. The terminal recognises a short local list of commands and never executes or sends input.
+The starting view takes inspiration from [Rishabh Jalan’s board](https://rishabhjalan.me/). The hexagonal tray, miniatures and dunes are original. Pick any tile or throw the die by dragging, clicking or pressing Enter. A short, dismissible story links straight to that section. The die settles on a random chapter and skips its throw animation with reduced motion. The eyes in the sand have opinions.
+
+The Blender source for the seven transparent layers in `public/table/` is [art/table.py](art/table.py). Run `python art/table.py` with the Blender environment described below. A CSS cube handles the throw, keeping WebGL reserved for the solar relic.
+
+Select **Deck** for the night view. The chapter deck and experience cards draw on [Ayushya’s portfolio design guide](https://github.com/Ayushya16/Ayushya-Design-Repository). The six original desert prints are mapped in `data/chapters.ts`. Swipe, scroll horizontally or use the arrows to change cards. Open the front card to jump to its section. The diamond in the navigation opens three hints. Completing them unlocks eclipse mode. The terminal recognises a short local list of commands and never executes or sends input.
 
 In About, select the solar relic to separate its halves and reveal one of the hidden desert jokes. Drag horizontally or press the left and right arrows to turn it. Home resets its rotation. The scene renders only when responding to input and settling. Reduced motion and browsers without WebGL use static closed and opened views.
 

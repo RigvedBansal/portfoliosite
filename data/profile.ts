@@ -9,8 +9,8 @@ export const profile = {
     ['LinkedIn', 'https://linkedin.com/in/rigved-kamlesh-bansal'],
   ],
   intro:
-    'Second-year at BITS Pilani building go-to-market for an AI education platform, running consulting engagements, and shipping products on the side.',
-  bio: 'I’m Rigved Kamlesh Bansal. Mumbai is home, and I spend term time in Pilani. I wrote the go-to-market strategy Leapath works from. I lead a team of seven on HoardSpace. On the side, I built CampusKit to keep up with coursework and Flicksy to settle movie night.',
+    'I help Leapath sell its AI platform to universities. I also built an app because “I’ll watch anything” is almost always a lie.',
+  bio: 'I’m Rigved Kamlesh Bansal. Mumbai is home. I study maths, computing and chemistry in Pilani. Yes, both degrees are on purpose. Checking five different places to keep up with college was less of a choice. That’s why I built CampusKit.',
   tagline: 'Go-to-market, consulting and products',
 } as const
 
@@ -50,7 +50,7 @@ export const roles: readonly Role[] = [
     title: 'Founder’s Office Intern, GTM & Strategy · Remote',
     highlight:
       'I wrote the go-to-market strategy Leapath uses to sell to university career services teams.',
-    body: 'Leapath sells an AI placement-readiness platform to university career services teams. I work directly with the founder to define our ideal customer profile and write our positioning and messaging. I own the funnel metrics and bring market and competitor research to our weekly strategy and domain selection calls.',
+    body: 'We help universities prepare students for placements using AI. I work with the founder on which teams to approach and how to pitch them. I track the funnel and bring competitor research to our weekly strategy calls.',
   },
   {
     start: '2026-07',
@@ -58,8 +58,8 @@ export const roles: readonly Role[] = [
     company: 'BITS Pilani Consulting Club',
     title: 'Senior Associate',
     highlight:
-      'I lead seven students on HoardSpace and own the client relationship, timeline and deliverables.',
-    body: 'I joined as a Junior Associate and was promoted the same year. I run client engagements, take responsibility for what we send to clients and train junior associates by reviewing their work.',
+      'I lead seven students on HoardSpace. When the client asks how it’s going, I’m the one who answers.',
+    body: 'I joined as a Junior Associate and was promoted the same year. I run the timeline, review drafts with junior associates and sign off on what we send the client.',
     work: [
       { name: 'HoardSpace', slug: 'hoardspace' },
       { name: 'ProPlant', slug: 'proplant' },
@@ -71,7 +71,7 @@ export const roles: readonly Role[] = [
     company: '180 Degrees Consulting',
     title: 'Associate Consultant',
     highlight: 'I was one of six associates selected on campus from roughly 1,200 applicants.',
-    body: 'For NOSH, I planned how customers would browse the store and how the team would keep it up to date after handover.',
+    body: 'My client was NOSH. I planned how a shopper finds a product and how the team changes a product page after we hand it over.',
     work: [{ name: 'NOSH', slug: 'nosh' }],
   },
   {
@@ -86,15 +86,15 @@ export const roles: readonly Role[] = [
 export const principles = [
   [
     'Ship this week.',
-    'I’d rather put a working tool in someone’s hands on Friday than spend another month guessing what they need.',
+    'Give someone a working version on Friday. Five minutes of watching them use it beats a month of guessing.',
   ],
   [
-    'Assume it’s day one.',
+    'Make myself redundant.',
     'A student should be able to set up CampusKit without messaging me. A friend should be able to vote on Flicksy without creating an account.',
   ],
   [
-    'Own the follow-up.',
-    'If I lead the project, the timeline, the client call and the first review of a junior’s draft are my job.',
+    'Do the boring bit.',
+    'The timeline, the client call, the first read of a junior’s draft. If I’m leading the project, those are mine.',
   ],
 ] as const
 
