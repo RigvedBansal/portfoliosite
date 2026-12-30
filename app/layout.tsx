@@ -11,6 +11,7 @@ import './globals.css'
 import './collection.css'
 import './playground.css'
 import './deck.css'
+import './flight.css'
 const anek = localFont({
   src: './fonts/anek.woff2',
   variable: '--anek',

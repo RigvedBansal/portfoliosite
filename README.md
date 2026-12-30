@@ -62,3 +62,7 @@ The default **Deck** view is an eight-card spiral. Scroll vertically, drag, swip
 In About, select the solar relic to separate its halves and reveal one of the hidden desert jokes. Drag horizontally or press the left and right arrows to turn it. Home resets its rotation. The scene renders only when responding to input and settling. Reduced motion and browsers without WebGL use static closed and opened views.
 
 The editable scene is [art/solar-relic.blend](art/solar-relic.blend). [art/relic.py](art/relic.py) rebuilds the six Blender collections and exports their triangle streams to `public/relic.bin`. To reproduce the mesh use Python 3.13 with `bpy==5.2.6` in a virtual environment, then run `python art/relic.py`. This regenerates both the Blender file and the mesh. Run `npm run renders` followed by `npm run social` to refresh the WebGL posters and share images. The [panorama, chapter artwork and prompts](art/README.md) are included. Normal builds use the checked-in assets and do not require Blender.
+
+## Flight
+
+Open [Fly](https://rigvedkbansal.com/#fly) or use the mode switch. Point at empty space to fly, select a planet for automatic landing, or steer with WASD and the arrow keys. Land to open that section or head to the next unvisited world. Reduced motion makes each hop instant. Run `node art/planets.mjs` to regenerate the original procedural spheres and `node scripts/flight.mjs` for desktop and mobile tests on port 3456.

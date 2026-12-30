@@ -1,7 +1,16 @@
 'use client'
 
-import { useEffect, useRef, useState, type PointerEvent, type CSSProperties } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type CSSProperties,
+} from 'react'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
+const Flight = dynamic(() => import('./Flight').then((m) => m.Flight))
 import { Arrow } from './Arrow'
 import { SandGuest } from './SandGuest'
 import { Collection } from './Collection'
@@ -63,7 +72,25 @@ function Desert() {
 }
 
 export function Playground() {
-  const [deck, setDeck] = useState(true)
+  const [mode, setMode] = useState('deck')
+  const deck = mode === 'deck',
+    flight = mode === 'fly'
+  useEffect(() => {
+    function sync() {
+      const hash = location.hash.slice(1)
+      if (['fly', 'deck', 'board'].includes(hash)) {
+        setMode(hash)
+        window.scrollTo(0, 0)
+      }
+    }
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  const arrive = useCallback((n: number) => {
+    setRolled(false)
+    setSelected(n)
+  }, [])
   const [reset, setReset] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [rolled, setRolled] = useState(false)
@@ -81,7 +108,7 @@ export function Playground() {
     const animations = pending.current
     function eclipse() {
       setReset((n) => n + 1)
-      setDeck(true)
+      setMode('deck')
     }
     window.addEventListener('eclipse', eclipse)
     return () => {
@@ -149,18 +176,19 @@ export function Playground() {
     if (thrower.current) thrower.current.style.translate = ''
     if (e.type === 'pointerup') toss(e.clientX - pos.x, e.clientY - pos.y)
   }
-  function changeMode(next: boolean) {
+  function changeMode(next: string) {
     if (busy) return
-    if (next && deck) setReset((n) => n + 1)
-    setDeck(next)
+    if (next === 'deck' && deck) setReset((n) => n + 1)
+    setMode(next)
+    history.replaceState(history.state, '', '#' + next)
   }
   return (
     <section
       aria-label="Explore the portfolio"
-      className={'hero playground ' + (deck ? 'deck-view' : 'board-view')}
+      className={'hero playground ' + (deck ? 'deck-view' : flight ? 'flight-view' : 'board-view')}
     >
       <div className="mode-picker" role="group" aria-label="Explore by">
-        <button aria-pressed={!deck} onClick={() => changeMode(false)} disabled={busy}>
+        <button aria-pressed={mode === 'board'} onClick={() => changeMode('board')} disabled={busy}>
           <svg
             width="17"
             height="17"
@@ -174,7 +202,7 @@ export function Playground() {
           </svg>
           Board
         </button>
-        <button aria-pressed={deck} onClick={() => changeMode(true)} disabled={busy}>
+        <button aria-pressed={deck} onClick={() => changeMode('deck')} disabled={busy}>
           <svg
             width="17"
             height="17"
@@ -189,8 +217,13 @@ export function Playground() {
           </svg>
           Deck
         </button>
+        <button aria-pressed={flight} onClick={() => changeMode('fly')} disabled={busy}>
+          Fly
+        </button>
       </div>
-      {deck ? (
+      {flight ? (
+        <Flight open={arrive} />
+      ) : deck ? (
         <Collection key={reset} />
       ) : (
         <>
@@ -360,7 +393,11 @@ export function Playground() {
           <div className={'card-scene art-' + destination.plate} aria-hidden="true" />
           <div className="story">
             <div className="small">
-              {rolled ? 'You rolled a ' + ((selected ?? 0) + 1) : 'Tile 0' + ((selected ?? 0) + 1)}{' '}
+              {flight
+                ? 'Landed'
+                : rolled
+                  ? 'You rolled a ' + ((selected ?? 0) + 1)
+                  : 'Tile 0' + ((selected ?? 0) + 1)}{' '}
               · {destination.title}
             </div>
             <h2 id="tile-title">
@@ -375,8 +412,8 @@ export function Playground() {
               >
                 {destination.action} <Arrow angle={90} />
               </a>
-              <button className="quiet" onClick={() => toss()}>
-                {rolled ? 'Roll again' : 'Roll the die'}
+              <button className="quiet" onClick={() => (flight ? modal.current?.close() : toss())}>
+                {flight ? 'Back to ship' : rolled ? 'Roll again' : 'Roll the die'}
               </button>
             </div>
           </div>
