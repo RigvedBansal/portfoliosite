@@ -2,7 +2,7 @@
 
 [Live portfolio](https://rigvedkbansal.com) · [1440px home page](screenshots/home-1440.png) · [390px home page](screenshots/home-390.png)
 
-A static Next.js 15 App Router portfolio with TypeScript, Tailwind CSS, Framer Motion and a single Three.js scene. The home page and five case studies are generated at build time. There is no CMS and no runtime service or API key is needed.
+A static Next.js 15 App Router portfolio with TypeScript, Tailwind CSS and Framer Motion. The home page and five case studies are generated at build time. There is no CMS and no runtime service or API key is needed.
 
 ## Run locally
 
@@ -28,10 +28,11 @@ In a second terminal, run
 npx playwright install chromium
 npm test
 node scripts/layout.mjs
+node scripts/flight.mjs
 npm run audit:mobile
 ```
 
-The Playwright run captures both full-page PNGs in `screenshots/`, tests throwing the die, the six tile dialogs, the deck, experience cards, terminal, eclipse, relic, keyboard, touch, copy and reduced-motion paths, and checks each case study and social image. The layout check covers 360, 390, 430, 768, 1280 and 1440 CSS pixels. Lighthouse prints the four scores and the temporary report path. The lab numbers vary with the machine and network.
+The Playwright run captures both full-page PNGs in `screenshots/`, tests flight, throwing the die, switching views, experience cards, keyboard, touch, copy and reduced-motion paths, and checks each case study and social image. The layout check covers 360, 390, 430, 768, 1024, 1280 and 1440 CSS pixels. Lighthouse prints the four scores and the temporary report path. The lab numbers vary with the machine and network.
 
 ## Deploy
 
@@ -53,16 +54,8 @@ The production domain is [rigvedkbansal.com](https://rigvedkbansal.com). Product
 
 ## Artwork and interaction
 
-The Board view takes inspiration from [Rishabh Jalan’s board](https://rishabhjalan.me/). The hexagonal tray, miniatures and dunes are original. Pick any tile or throw the die by dragging, clicking or pressing Enter. A short, dismissible story links straight to that section. The die settles on a random chapter and skips its throw animation with reduced motion. The eyes in the sand have opinions.
+Laptops open in Fly. Hold WASD or the arrow keys to steer, land on a planet and press Enter to read its chapter. Clicking a planet lands automatically. Reduced motion turns steering into discrete planet hops. Run `node art/planets.mjs` to regenerate the six procedural spheres.
 
-The Blender source for the seven transparent layers in `public/table/` is [art/table.py](art/table.py). Run `python art/table.py` with the Blender environment described below. A CSS cube handles the throw, keeping WebGL reserved for the solar relic.
+Phones below 760 CSS pixels and coarse-pointer devices up to 1024 pixels open in Deck. Swipe through eight cards or choose Board to roll the die or tap a destination. Edit the cards in `data/deck.ts` and destinations in `data/chapters.ts`. The rest of the portfolio is always available by scrolling.
 
-The default **Deck** view is an eight-card spiral. Scroll vertically, drag, swipe or use the arrow keys. Open a card to browse the stack. Escape returns to the spiral. The bottom hint links to the continuous page. Edit the reader in `data/deck.ts`. Run `python art/deck.py` to render the eight miniatures. Anek Latin is bundled with its OFL license. The chapter deck and experience cards draw on [Ayushya’s portfolio design guide](https://github.com/Ayushya16/Ayushya-Design-Repository). The six original board preview prints are mapped in `data/chapters.ts`. The diamond in the navigation opens three hints. Completing them unlocks eclipse mode. The terminal recognises a short local list of commands and never executes or sends input.
-
-In About, select the solar relic to separate its halves and reveal one of the hidden desert jokes. Drag horizontally or press the left and right arrows to turn it. Home resets its rotation. The scene renders only when responding to input and settling. Reduced motion and browsers without WebGL use static closed and opened views.
-
-The editable scene is [art/solar-relic.blend](art/solar-relic.blend). [art/relic.py](art/relic.py) rebuilds the six Blender collections and exports their triangle streams to `public/relic.bin`. To reproduce the mesh use Python 3.13 with `bpy==5.2.6` in a virtual environment, then run `python art/relic.py`. This regenerates both the Blender file and the mesh. Run `npm run renders` followed by `npm run social` to refresh the WebGL posters and share images. The [panorama, chapter artwork and prompts](art/README.md) are included. Normal builds use the checked-in assets and do not require Blender.
-
-## Flight
-
-Open [Fly](https://rigvedkbansal.com/#fly) or use the mode switch. Point at empty space to fly, select a planet for automatic landing, or steer with WASD and the arrow keys. Land to open that section or head to the next unvisited world. Reduced motion makes each hop instant. Run `node art/planets.mjs` to regenerate the original procedural spheres and `node scripts/flight.mjs` for desktop and mobile tests on port 3456.
+The deck draws on [Ayushya’s design guide](https://github.com/Ayushya16/Ayushya-Design-Repository) and the board on [Rishabh Jalan’s portfolio](https://rishabhjalan.me/). The original Blender scenes can be rendered with `python art/table.py` and `python art/deck.py` using Python 3.13 and `bpy==5.2.6`. Normal builds use checked-in assets. See the [artwork notes](art/README.md) for the panorama and chapter artwork. Anek Latin is bundled with its OFL license.

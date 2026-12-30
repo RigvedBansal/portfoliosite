@@ -12,6 +12,7 @@ export function Flight({ open }: { open: (i: number) => void }) {
   const [visited, mark] = useState<number[]>([])
   const [landed, land] = useState(-1)
   const [target, setTarget] = useState(-1)
+  const [pressed, setPressed] = useState<string[]>([])
   const fly = useRef<(id: number, x?: number, y?: number) => void>(() => {})
   useEffect(() => {
     const area = field.current!,
@@ -30,6 +31,7 @@ export function Flight({ open }: { open: (i: number) => void }) {
       goal = -1,
       auto = false,
       docked = -1
+    let departed = -1
     let w = 0,
       h = 0
     let points: { x: number; y: number; r: number }[] = []
@@ -42,6 +44,7 @@ export function Flight({ open }: { open: (i: number) => void }) {
       const b = area.getBoundingClientRect()
       w = b.width
       h = b.height
+      if (!w || !h) return
       points = Array.from(area.querySelectorAll('.orb'), (el) => {
         const rect = el.getBoundingClientRect()
         return {
@@ -75,9 +78,13 @@ export function Flight({ open }: { open: (i: number) => void }) {
         x = points[i].x
         y = points[i].y
         mark((old) => (old.includes(i) ? old : [...old, i]))
-        if (i === 4) window.dispatchEvent(new CustomEvent('discover', { detail: 0 }))
+        keys.clear()
+        highlight()
       }
       draw()
+    }
+    function highlight() {
+      setPressed(Array.from(keys))
     }
     function start() {
       if (frame) return
@@ -106,6 +113,14 @@ export function Flight({ open }: { open: (i: number) => void }) {
       x = clamp(x + (vx * dt) / w)
       y = clamp(y + (vy * dt) / h)
       draw()
+      if (!auto) {
+        const hit = nearest()
+        if (hit !== departed) departed = -1
+        if (hit >= 0 && hit !== departed) {
+          stop(hit)
+          return
+        }
+      }
       if (!auto && !keys.size && Math.hypot(vx, vy) < 12) {
         stop(nearest())
         return
@@ -119,6 +134,7 @@ export function Flight({ open }: { open: (i: number) => void }) {
         return
       }
       keys.clear()
+      highlight()
       docked = -1
       land(-1)
       goal = i
@@ -142,6 +158,7 @@ export function Flight({ open }: { open: (i: number) => void }) {
       const dir = dirs[e.key.toLowerCase()]
       if (e.type === 'keyup') {
         keys.delete(dir)
+        highlight()
         return
       }
       if (
@@ -149,17 +166,35 @@ export function Flight({ open }: { open: (i: number) => void }) {
         e.ctrlKey ||
         e.altKey ||
         scrollY > 5 ||
-        document.querySelector('dialog[open],.secrets[open]') ||
+        document.querySelector('dialog[open]') ||
         e.target instanceof HTMLInputElement
       )
         return
-      if (!dir) return
-      e.preventDefault()
-      if (reduce.matches) {
-        if (!e.repeat) fly.current((docked + (['left', 'up'].includes(dir) ? -1 : 1) + 6) % 6)
+      if (
+        e.key === 'Enter' &&
+        docked >= 0 &&
+        !e.repeat &&
+        !(e.target instanceof Element && e.target.closest('a, button'))
+      ) {
+        e.preventDefault()
+        open(docked)
         return
       }
+      if (!dir) return
+      e.preventDefault()
+      if (e.repeat) return
+      if (e.target instanceof HTMLElement) e.target.blur()
+      if (reduce.matches) {
+        const backwards = ['left', 'up'].includes(dir)
+        fly.current(
+          ((backwards && docked < 0 ? 0 : docked) + (backwards ? -1 : 1) + planets.length) %
+            planets.length,
+        )
+        return
+      }
+      if (docked >= 0) departed = docked
       keys.add(dir)
+      highlight()
       auto = false
       goal = docked = -1
       land(-1)
@@ -168,6 +203,7 @@ export function Flight({ open }: { open: (i: number) => void }) {
     }
     function release() {
       keys.clear()
+      highlight()
     }
     const watcher = new ResizeObserver(measure)
     measure()
@@ -188,9 +224,9 @@ export function Flight({ open }: { open: (i: number) => void }) {
     <div className="voyage">
       <div className="flight-title">
         <h1>
-          Fold space<span>.</span>
+          Rigved Bansal<span>.</span>
         </h1>
-        <p>Rigved Bansal’s field guide</p>
+        <p>GTM, consulting & products · BITS Pilani ’30</p>
       </div>
       <div className="survey small" aria-live="polite">
         {complete ? 'All worlds visited' : visited.length + ' / 6 explored'}
@@ -268,9 +304,9 @@ export function Flight({ open }: { open: (i: number) => void }) {
       <div className="telemetry" aria-live="polite">
         {landed >= 0 ? (
           <>
-            <span>{complete ? 'Six worlds. Still no parking.' : planets[landed].name}</span>
+            <span>Landed on {planets[landed].name}</span>
             <button onClick={() => open(landed)}>
-              {chapters[landed].title} <Arrow />
+              Open {chapters[landed].title} <kbd>Enter</kbd> <Arrow />
             </button>
             <button
               onClick={() =>
@@ -287,10 +323,22 @@ export function Flight({ open }: { open: (i: number) => void }) {
         ) : target >= 0 ? (
           'Flying to ' + planets[target].name + '…'
         ) : (
-          <span>
-            Tap a planet to land. <span className="keys">Steer with WASD or arrow keys.</span> Tap
-            empty space to fly freely.
-          </span>
+          <div className="controls">
+            <div className="keycaps">
+              {['up', 'left', 'down', 'right'].map((dir, i) => (
+                <kbd
+                  className={pressed.includes(dir) ? 'pressed' : undefined}
+                  data-dir={dir}
+                  key={dir}
+                >
+                  {'WASD'[i]}
+                </kbd>
+              ))}
+            </div>
+            <span>
+              Fly with WASD <small>or click a planet to land</small>
+            </span>
+          </div>
         )}
       </div>
     </div>

@@ -291,3 +291,132 @@
     padding: 8px 12px;
   }
 }
+.contact-grid {
+  display: block;
+}
+.about .education {
+  grid-column: 2;
+  grid-row: 1/4;
+  align-self: center;
+  margin-top: 0;
+}
+.about {
+  column-gap: 6%;
+  grid-template-columns: 52% 42%;
+}
+.about .reading {
+  margin-bottom: 0;
+}
+body:has(.flight-view) header {
+  height: 72px;
+}
+body:has(.flight-view) .brand span {
+  display: none;
+}
+body:has(.flight-view) header nav > a {
+  display: inline-flex;
+}
+.flight-title {
+  top: 13%;
+  pointer-events: none;
+}
+.flight-title h1 {
+  font-size: clamp(36px, 4.2vw, 72px);
+  letter-spacing: -0.045em;
+  font-weight: 650;
+}
+.flight-title p {
+  font-size: clamp(13px, 1.1vw, 18px);
+}
+.star-chart {
+  inset: 19% 5% 17%;
+}
+.world-label {
+  font: 600 clamp(15px, 1.25vw, 21px)/1.15 var(--anek);
+  color: #fff5df;
+  text-shadow:
+    0 1px 6px black,
+    0 2px 8px black;
+}
+.world-label small {
+  color: #ffe2bf;
+  margin-top: 4px;
+}
+.world[aria-current] .orb {
+  outline: 2px solid #ffc887;
+  outline-offset: 9px;
+}
+.rocket {
+  width: clamp(56px, 5.8vw, 94px);
+}
+.rocket.burn {
+  filter: drop-shadow(0 0 7px #ffad53);
+}
+.controls,
+.keycaps {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.controls {
+  gap: 18px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 590;
+}
+.controls small {
+  display: block;
+  font-weight: 420;
+  color: #dac9b9;
+  font-size: 13px;
+}
+.telemetry kbd {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  font: 550 14px var(--font-mono);
+  padding: 5px 9px;
+  border: 1px solid #ffce9d99;
+  border-bottom-width: 3px;
+  background: #201815;
+  color: #fff4df;
+}
+.telemetry kbd.pressed {
+  background: #ffb471;
+  translate: 0 2px;
+  color: #201815;
+}
+.telemetry button kbd {
+  font-size: 11px;
+  padding: 2px 6px;
+  margin-left: 6px;
+}
+@media (max-width: 759px) {
+  body:has(.playground) header nav > a:last-child {
+    display: inline-flex;
+  }
+  body:has(.playground) .brand {
+    min-height: 44px;
+  }
+  .playground.flight-view {
+    height: 100dvh;
+    min-height: 0;
+  }
+  .flight-view .voyage {
+    display: none;
+  }
+}
+@media (min-width: 760px) and (max-height: 740px) {
+  .flight-title {
+    top: 11%;
+  }
+  .flight-title h1 {
+    font-size: 38px;
+  }
+  .world {
+    width: calc(var(--scale) * 12vh);
+  }
+  .star-chart {
+    bottom: 19%;
+  }
+}

@@ -50,7 +50,7 @@ export const chapters = [
     tile: 'Contact',
     plate: 5,
     line: 'An email would be great. A unanimous movie pick would be historic.',
-    note: 'Write to me about a project, a question, or a film that might survive a group vote. The terminal also takes requests.',
+    note: 'Write to me about a project, a question, or a film that might survive a group vote.',
     action: 'Get in touch',
   },
 ] as const

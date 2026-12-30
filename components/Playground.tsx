@@ -9,10 +9,8 @@ import {
   type CSSProperties,
 } from 'react'
 import Image from 'next/image'
-import dynamic from 'next/dynamic'
-const Flight = dynamic(() => import('./Flight').then((m) => m.Flight))
+import { Flight } from './Flight'
 import { Arrow } from './Arrow'
-import { SandGuest } from './SandGuest'
 import { Collection } from './Collection'
 import { chapters } from '@/data/chapters'
 import { profile } from '@/data/profile'
@@ -72,20 +70,24 @@ function Desert() {
 }
 
 export function Playground() {
-  const [mode, setMode] = useState('deck')
+  const [mode, setMode] = useState('fly')
   const deck = mode === 'deck',
     flight = mode === 'fly'
   useEffect(() => {
+    const mobile = matchMedia('(max-width: 759px), (pointer: coarse) and (max-width: 1024px)')
     function sync() {
       const hash = location.hash.slice(1)
-      if (['fly', 'deck', 'board'].includes(hash)) {
-        setMode(hash)
-        window.scrollTo(0, 0)
-      }
+      const next = mobile.matches ? (hash === 'board' ? 'board' : 'deck') : 'fly'
+      setMode(next)
+      if (['fly', 'board', 'deck'].includes(hash)) window.scrollTo(0, 0)
     }
     sync()
+    mobile.addEventListener('change', sync)
     window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
+    return () => {
+      mobile.removeEventListener('change', sync)
+      window.removeEventListener('hashchange', sync)
+    }
   }, [])
   const arrive = useCallback((n: number) => {
     setRolled(false)
@@ -106,23 +108,19 @@ export function Playground() {
 
   useEffect(() => {
     const animations = pending.current
-    function eclipse() {
-      setReset((n) => n + 1)
-      setMode('deck')
-    }
-    window.addEventListener('eclipse', eclipse)
-    return () => {
-      window.removeEventListener('eclipse', eclipse)
-      animations.forEach((a) => a.cancel())
-    }
+    return () => animations.forEach((a) => a.cancel())
   }, [])
+  useEffect(() => {
+    modal.current?.close()
+    pending.current.forEach((a) => a.cancel())
+    setBusy(false)
+    start.current = null
+  }, [mode])
   useEffect(() => {
     if (selected !== null && !modal.current?.open) modal.current?.showModal()
   }, [selected])
 
   function showTile(n: number, random = false) {
-    if (n === 4) window.dispatchEvent(new CustomEvent('discover', { detail: 0 }))
-
     setRolled(random)
     setSelected(n)
   }
@@ -187,40 +185,43 @@ export function Playground() {
       aria-label="Explore the portfolio"
       className={'hero playground ' + (deck ? 'deck-view' : flight ? 'flight-view' : 'board-view')}
     >
-      <div className="mode-picker" role="group" aria-label="Explore by">
-        <button aria-pressed={mode === 'board'} onClick={() => changeMode('board')} disabled={busy}>
-          <svg
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
+      {!flight && (
+        <div className="mode-picker" role="group" aria-label="Explore by">
+          <button
+            aria-pressed={mode === 'board'}
+            onClick={() => changeMode('board')}
+            disabled={busy}
           >
-            <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10" />
-          </svg>
-          Board
-        </button>
-        <button aria-pressed={deck} onClick={() => changeMode('deck')} disabled={busy}>
-          <svg
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <rect x="10" y="4" width="11" height="16" rx="2" />
-            <path d="M6 19 2 6l5-2" />
-          </svg>
-          Deck
-        </button>
-        <button aria-pressed={flight} onClick={() => changeMode('fly')} disabled={busy}>
-          Fly
-        </button>
-      </div>
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10" />
+            </svg>
+            Board
+          </button>
+          <button aria-pressed={deck} onClick={() => changeMode('deck')} disabled={busy}>
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <rect x="10" y="4" width="11" height="16" rx="2" />
+              <path d="M6 19 2 6l5-2" />
+            </svg>
+            Deck
+          </button>
+        </div>
+      )}
       {flight ? (
         <Flight open={arrive} />
       ) : deck ? (
@@ -364,7 +365,7 @@ export function Playground() {
               </div>
             </div>
           </div>
-          <SandGuest />
+
           <a className="scroll-link small" href="#about">
             <Arrow angle={135} />
             Just scrolling? That works too.
@@ -401,7 +402,7 @@ export function Playground() {
               · {destination.title}
             </div>
             <h2 id="tile-title">
-              {selected === 5 && !rolled ? 'No dice required.' : destination.line}
+              {selected === 5 && !rolled && !flight ? 'No dice required.' : destination.line}
             </h2>
             <p>{destination.note}</p>
             <div className="calls">

@@ -5,7 +5,7 @@ import { profile } from '@/data/profile'
 import { Email } from '@/components/Email'
 import { Motion } from '@/components/Motion'
 import { Arrow } from '@/components/Arrow'
-import { Secrets, Terminal } from '@/components/Secrets'
+
 import { Brand } from '@/components/Brand'
 import './globals.css'
 import './collection.css'
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/#about">About</Link>
               <Link href="/#experience">Experience</Link>
               <Link href="/#work">Projects</Link>
-              <Secrets />
+
               <a href="#contact">
                 Contact <Arrow />
               </a>
@@ -68,12 +68,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <div>
                   <div className="small location">{profile.city}</div>
                   <h2>
-                    Your <em>move.</em>
+                    Get in <em>touch.</em>
                   </h2>
-                  <p className="invite">A project, a question, a better film than Dune?</p>
+
                   <Email />
                 </div>
-                <Terminal />
               </div>
               <div className="foot-links flex gap-7 items-center border-t border-white/30 mt-16 py-8">
                 {profile.socials.map(([label, url]) => (

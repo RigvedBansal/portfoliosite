@@ -1,49 +1,43 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
 const browser = await chromium.launch()
 try {
-  await Promise.all(
-    [1440, 1280, 768, 430, 390, 360].map(async (width) => {
-      const page = await browser.newPage({
-        viewport: { width, height: width > 1000 ? 900 : 844 },
-        hasTouch: width < 1000,
+  for (const width of process.env.SITE ? [1440, 390] : [1440, 1280, 1024, 768, 430, 390, 360]) {
+    const mobile = width <= 768
+    const page = await browser.newPage({
+      viewport: { width, height: mobile ? 844 : 900 },
+      hasTouch: mobile,
+    })
+    page.setDefaultTimeout(5000)
+    await page.goto((process.env.SITE || 'http://127.0.0.1:3456/') + (mobile ? '#fly' : '#board'), {
+      waitUntil: 'networkidle',
+    })
+    await page.waitForTimeout(700)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+    assert.equal(await page.locator('.world').count(), mobile ? 0 : 6)
+    assert.equal(await page.locator('.mode-picker button').count(), mobile ? 2 : 0)
+    if (!process.env.SITE && [390, 1440].includes(width))
+      await page.screenshot({
+        path: 'screenshots/' + (mobile ? 'deck' : 'fly') + '-' + width + '.png',
       })
-      page.on('pageerror', (e) => console.log(e.message))
-      await page.goto('http://127.0.0.1:3456/', { waitUntil: 'networkidle' })
-      await page.evaluate(() => document.fonts.ready)
-      await page.waitForTimeout(700)
-      await page.screenshot({ path: join(tmpdir(), 'portfolio-' + width + '.png'), fullPage: true })
-      await page.screenshot({ path: join(tmpdir(), 'top-' + width + '.png') })
-      const audit = await page.evaluate(() => ({
-        width: document.documentElement.scrollWidth,
-        short: [...document.querySelectorAll('a,button')]
-          .filter((el) => el.offsetHeight && el.offsetHeight < 44 && !el.matches('.skip'))
-          .map((el) => [el.innerText, el.offsetHeight]),
-      }))
-      console.log(width, audit)
-      assert.equal(width, audit.width)
-      await page.mouse.move(width / 2, 380)
-      await page.mouse.wheel(0, 100)
-      await page.waitForTimeout(970)
-      assert.equal(await page.locator('.deck-caption h2').innerText(), 'Work experience')
-      assert.equal(await page.evaluate(() => scrollY), 0)
-      await page.keyboard.press('ArrowLeft')
-      await page.waitForTimeout(860)
-      assert.equal(await page.locator('.deck-caption h2').innerText(), 'About me')
-      await page.locator('.spiral-card[aria-current]').click({ timeout: 2500 })
-      await page.waitForTimeout(400)
-      await page.screenshot({ path: join(tmpdir(), 'opened-' + width + '.png') })
-      await page.keyboard.press('ArrowDown')
-      assert.equal(await page.locator('.sheet h2').innerText(), 'Right now')
-      await page.keyboard.press('Escape')
-      await page.getByRole('button', { name: 'Board', exact: true }).click()
-      await page.getByRole('button', { name: 'Explore Projects' }).click()
-      await page.keyboard.press('Escape')
-      await page.close()
-    }),
-  )
+    if (mobile) {
+      assert.equal(await page.locator('.spiral-card').count(), 8)
+      await page.getByRole('button', { name: 'Board', exact: true }).tap()
+      await page.locator('.roll-now').tap()
+      await page.locator('dialog[open]').waitFor()
+      await page.getByRole('button', { name: 'Close card' }).tap()
+      await page.getByRole('button', { name: 'Deck', exact: true }).tap()
+      await page.locator('.spiral-card').first().waitFor({ state: 'attached' })
+    } else {
+      await page.keyboard.down('w')
+      await page.locator('.world[aria-current]').waitFor()
+      await page.keyboard.up('w')
+      await page.keyboard.press('Enter')
+      await page.getByText('Back to ship').click()
+    }
+    console.log(width, 'passed')
+    await page.close()
+  }
 } finally {
   await browser.close()
 }

@@ -53,10 +53,6 @@ export function Collection() {
     setReader(null)
   }
   useEffect(() => {
-    if (deck[active].id === 'skills')
-      window.dispatchEvent(new CustomEvent('discover', { detail: 0 }))
-  }, [active])
-  useEffect(() => {
     const scene = root.current!
     const area = scene.closest('section')!
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -139,14 +135,7 @@ export function Collection() {
       timer = window.setTimeout(() => seek(Math.round(target)), 135)
     }
     function key(e: KeyboardEvent) {
-      if (
-        scrollY > 2 ||
-        e.altKey ||
-        e.metaKey ||
-        e.ctrlKey ||
-        document.querySelector('.secrets[open]')
-      )
-        return
+      if (scrollY > 2 || e.altKey || e.metaKey || e.ctrlKey) return
       if (e.key === 'Escape' && page.current !== null) {
         close()
         return

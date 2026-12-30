@@ -2,7 +2,7 @@ import { pageMeta } from '@/lib/metadata'
 import Link from 'next/link'
 import { Assignment } from '@/components/Assignment'
 import { Playground } from '@/components/Playground'
-import { Sculpture } from '@/components/Sculpture'
+
 import { ProjectObject } from '@/components/Objects'
 import { Arrow } from '@/components/Arrow'
 import { Entry, Reading } from '@/components/Motion'
@@ -53,9 +53,7 @@ export default function Home() {
           About <em>me</em>
         </h2>
         <Reading text={profile.bio} />
-        <div className="relic-window">
-          <Sculpture />
-        </div>
+
         <div className="education">
           {education.map((study) => (
             <div key={study.school} className="education-row">
